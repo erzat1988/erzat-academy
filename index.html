@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мұсират Ерзат — Erzat Academy</title>
+<meta name="claude:search" content="Информатика педагогі мен зерттеушінің жеке сайты: код редакторы түріндегі хедер мен портрет, мен туралы, кәсіби жол, ғылыми жарияланымдар, IT жобалар, марапаттар, біліктілік және байланыс. Көк-ақ түсті, IT және педагогика стиліндегі портфолио, визитка-сайт, резюме.">
+<meta name="description" content="Мұсират Ерзат — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Информатиканы оқыту, EdTech, жасанды интеллект, робототехника.">
+<meta property="og:title" content="Мұсират Ерзат — Erzat Academy">
+<meta property="og:description" content="Информатика педагогі және зерттеуші: EdTech, жасанды интеллект, робототехника.">
+<meta property="og:image" content="https://erzat-academy.asia/assets/og.jpg">
+<meta property="og:url" content="https://erzat-academy.asia/">
+<link rel="canonical" href="https://erzat-academy.asia/">
+<link rel="artifact-thumbnail" href="assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3fbf'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3E%7BE%7D%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident teacher-engineer; warm words, precise layout
+   IDEA: a lecture hall meets an IDE — the hero is a code editor whose program describes the teacher; sections read like a course syllabus
+   PICTURE: cut-out portrait on a cobalt field beside a live code window that types itself, with a grid like squared exercise paper
+   COLOUR and TYPE: cobalt #1f3fbf (his jacket) dominant, white, coral #ff5b3a accent; Montserrat 800 titles, Inter text, JetBrains Mono only inside code
+   LAYOUT: full-bleed hero, stats strip, then alternating white / pale-blue bands ending in a cobalt contact band */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0a1130);--ink:light-dark(#0f1533,#eef1ff);--mute:light-dark(#4d577b,#aab3da);
+--blue:#1f3fbf;--deep:#13298a;--soft:light-dark(#eef1fd,#111a45);--line:light-dark(#dbe1f4,#27326e);
+--acc:#ff5b3a;--card:light-dark(#fff,#101945);--hi:light-dark(#1f3fbf,#93a6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+a{color:inherit}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.soft{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:36px}
+.head p{margin:0;max-width:34em;color:var(--mute)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:800 18px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo i{flex:none;font:600 15px "JetBrains Mono",monospace;font-style:normal;background:#fff;color:var(--blue);border-radius:8px;padding:4px 7px}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:12px 12px;border-radius:8px;font-size:15px;opacity:.88}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.14);opacity:1;outline:none}
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);position:relative}
+.htext{padding-bottom:clamp(40px,5vw,72px);align-self:center}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);padding:6px 14px;border-radius:99px;font-size:14px;margin-bottom:22px}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#5cf2a8;box-shadow:0 0 0 4px rgba(92,242,168,.2)}
+.hero h1{font-size:clamp(48px,7.4vw,98px);font-weight:900;letter-spacing:-.025em;line-height:.96}
+.hero h1 span{display:block}
+.role{font-size:clamp(17px,1.6vw,20px);margin:22px 0 28px;max-width:33em;opacity:.93}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--acc);color:#fff}.btn.g{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage{position:relative;min-height:clamp(440px,46vw,620px)}
+.stage img{position:absolute;bottom:0;right:-4%;width:min(90%,540px);height:auto;filter:drop-shadow(0 24px 44px rgba(4,10,60,.5));z-index:1}
+.ide{position:absolute;left:-2%;bottom:14px;width:min(58%,330px);background:#0c1440;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 30px 60px rgba(3,8,40,.45);z-index:2;overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0a1036;border-bottom:1px solid rgba(255,255,255,.08);font:500 12px "JetBrains Mono",monospace;color:#9fb0ff}
+.bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840;margin-right:8px}
+.ide pre{margin:0;padding:12px 16px 14px;font:12.5px/1.6 "JetBrains Mono",monospace;color:#dfe5ff;white-space:pre-wrap;min-height:212px}
+.k{color:#ff8c75}.s{color:#7ff0b4}.c{color:#7f8cc4}.f{color:#8fb3ff}
+.cur{display:inline-block;width:7px;height:15px;background:#fff;vertical-align:-2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.chip{position:absolute;z-index:3;background:#fff;color:var(--deep);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 14px 30px rgba(3,8,40,.3);display:flex;gap:10px;align-items:center}
+.chip b{font:800 20px Montserrat,sans-serif;color:var(--acc)}
+.chip.a{left:2%;top:12%}.chip.b{right:0;bottom:8%}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+.stats{background:var(--deep);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:26px 20px;border-left:1px solid rgba(255,255,255,.12)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:800 clamp(30px,3.6vw,44px) Montserrat,sans-serif;line-height:1.1}
+.stat span{font-size:15px;opacity:.85}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.lead{font-size:clamp(17px,1.6vw,19px)}
+.lead p{margin:0 0 16px}
+.lead p:first-child{font-size:clamp(19px,2vw,23px);font-weight:500;line-height:1.5}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;align-self:start}
+.facts dl{margin:0;display:grid;gap:14px}
+.facts dt{font-size:14px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:600}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.val{border-top:3px solid var(--blue);padding-top:16px}
+.val p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.chips span{background:var(--soft);border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:15px;font-weight:500}
+/* timeline */
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
+.two h2{margin-bottom:28px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 26px 36px}
+.tl li:before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--soft);border:3px solid var(--blue)}
+.tl li:first-child:before{background:var(--acc);border-color:var(--acc)}
+.yr{font:600 14px "JetBrains Mono",monospace;color:var(--hi);white-space:nowrap}
+.tl p{margin:4px 0 0;color:var(--mute)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .m{font-size:14px;color:var(--mute)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card a{font-size:14px;font-weight:600;color:var(--hi);overflow-wrap:anywhere}
+.proj{background:var(--blue);color:#fff;border:0}
+.proj .m,.proj p{color:rgba(255,255,255,.82)}.proj a{color:#fff}
+.proj .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font:600 16px "JetBrains Mono",monospace}
+.sub{margin:52px 0 20px;font-size:22px}
+.aw{columns:2 340px;column-gap:40px;margin:0;padding:0;list-style:none}
+.aw li{break-inside:avoid;padding:14px 0 14px 30px;border-bottom:1px solid var(--line);position:relative}
+.aw li:before{content:"";position:absolute;left:2px;top:22px;width:11px;height:11px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.aw li.star{font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.place{font:800 22px Montserrat,sans-serif;color:var(--acc)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.n{white-space:nowrap;font-weight:600}
+/* contact */
+.contact{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+.contact p{opacity:.92;font-size:18px;max-width:30em;margin:18px 0 0}
+.cl{display:grid;gap:12px}
+.cl a{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:16px 18px;text-decoration:none;font-weight:600;font-size:17px}
+.cl a:hover,.cl a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.cl small{display:block;font-weight:400;opacity:.75;font-size:14px}
+.cl svg{flex:none;width:24px;height:24px}
+.ig{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.igcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;border-radius:20px;padding:28px;color:#fff;background:linear-gradient(140deg,#1f3fbf 0%,#6a2fd1 55%,#ff5b3a 100%)}
+.igcard:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.igava{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:10px}.igava svg{width:30px;height:30px}
+.igcard b{font:800 20px Montserrat,sans-serif;overflow-wrap:anywhere}.igcard span{opacity:.85}
+.igcard em{font-style:normal;font-weight:600;margin-top:14px;background:#fff;color:#1f3fbf;border-radius:10px;padding:10px 14px;align-self:start}
+.igframe{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative}
+.igframe iframe{display:block;width:100%;height:clamp(520px,56vw,680px);border:0;position:relative;z-index:1;background:transparent}
+.igfall{position:absolute;inset:auto 0 0 0;margin:0;padding:14px;text-align:center;font-size:14px;color:var(--mute);z-index:0}
+@media(max-width:760px){.ig{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:rgba(255,255,255,.78);padding:22px max(5vw,16px);font-size:14px;text-align:center}
+@media(max-width:960px){
+ .hero .wrap,.about,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .htext{padding:8px 0 0}
+ .stage{min-height:480px}
+ .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}
+ .vals{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .links a{padding:12px 8px;font-size:14px}.logo b{display:none}
+ .stage{min-height:0;display:flex;flex-direction:column;gap:20px;padding-top:28px}
+ .stage img{position:relative;right:auto;bottom:auto;width:100%;max-width:400px;margin:0 auto;display:block;order:1}
+ .ide{position:relative;bottom:auto;width:100%;order:0}.ide pre{font-size:12px;min-height:212px;padding:12px}
+ .chip{display:none}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:400;white-space:normal}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Негізгі мәзір"><div class="wrap">
+ <a class="logo" href="#top"><i>{E}</i><b>Erzat Academy</b></a>
+ <div class="links">
+  <a href="#about">Мен туралы</a><a href="#path">Тәжірибе</a><a href="#science">Ғылым</a><a href="#projects">Жобалар</a><a href="#awards">Марапаттар</a><a href="#growth">Біліктілік</a><a href="#insta">Instagram</a><a href="#contact">Байланыс</a>
+ </div>
+</div></nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div class="htext">
+   <span class="tag">Абай атындағы ҚазҰПУ · Алматы</span>
+   <h1><span>Мұсират</span><span>Ерзат</span></h1>
+   <p class="role">Информатика педагогі және зерттеуші. Болашақ IT-мұғалімдерді даярлаймын, жасанды интеллект пен EdTech құралдарын сабаққа енгіземін, педагогтерге арналған адаптивті цифрлық платформаларды зерттеймін.</p>
+   <div class="btns"><a class="btn p" href="#contact">Байланысу</a><a class="btn g" href="#about">Мен туралы</a></div>
+  </div>
+  <div class="stage">
+   <div class="ide" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i>teacher.py</div>
+    <pre id="code"></pre>
+   </div>
+   <img src="assets/erzat-portrait.webp" alt="Мұсират Ерзаттың портреті" width="800" height="755">
+   <div class="chip a"><b>2012</b>жылдан бері<br>білім беруде</div>
+   <div class="chip b"><b>8D01507</b>докторант</div>
+  </div>
+ </div>
+</header>
+
+<section class="stats" aria-label="Қысқаша көрсеткіштер"><div class="wrap">
+ <div class="stat"><b>14+</b><span>жыл педагогикалық тәжірибе</span></div>
+ <div class="stat"><b>5</b><span>жыл колледж басшылығында</span></div>
+ <div class="stat"><b>4</b><span>ғылыми жарияланым</span></div>
+ <div class="stat"><b>5</b><span>бағдарламаға авторлық куәлік</span></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
+ <div class="about">
+  <div>
+   <h2 style="margin-bottom:26px">Мен туралы</h2>
+   <div class="lead">
+    <p>Сәлеметсіз бе! Мен — Мұсират Ерзат, информатика педагогімін. Технология мен педагогиканы бір арнаға тоғыстырып, оқытуды заманауи әрі түсінікті етуге ұмтыламын.</p>
+    <p>Кәсіби жолымды 2012 жылы «Абылай-Т» гимназиясында информатика мұғалімі болып бастадым. Кейін Алматы электромеханикалық колледжінде арнайы пәндерден сабақ бердім, Алматы технология және флористика колледжінде оқу-өндірістік шеберден директордың оқу ісі, кейін өндірістік оқыту жөніндегі орынбасарына дейін өстім.</p>
+    <p>2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын. Болашақ информатика мұғалімдерін даярлаймын және «8D01507 – Информатика» бағдарламасы бойынша докторантурада педагогтерді IT-микробіліктіліктерге оқытатын адаптивті EdTech-платформаларды зерттеймін.</p>
+    <p>Робототехника бойынша Abilympics пен DeafSkills чемпионаттарында бас сарапшы болдым. Ерекше білім беру қажеттілігі бар білім алушылармен жұмыс — мен үшін маңызды бағыт: технология әр баланың мүмкіндігін ашуға қызмет етуі керек деп санаймын.</p>
+   </div>
+  </div>
+  <aside class="facts">
+   <dl>
+    <dt>Лауазымы</dt><dd>Аға оқытушы, Абай атындағы ҚазҰПУ</dd>
+    <dt>Ғылыми дәрежесі</dt><dd>Педагогика ғылымдарының магистрі</dd>
+    <dt>Қазіргі зерттеуім</dt><dd>Докторантура, «8D01507 – Информатика»</dd>
+    <dt>Зерттеу тақырыбы</dt><dd>Педагогтерге арналған адаптивті IT-микробіліктілік платформалары</dd>
+    <dt>Тілдер</dt><dd>Қазақ тілі — ана тілі · орыс, қытай тілдері — орта деңгей · ағылшын тілі — бастапқы деңгей</dd>
+    <dt>Қала</dt><dd>Алматы, Қазақстан</dd>
+   </dl>
+  </aside>
+ </div>
+ <div class="vals">
+  <div class="val"><h3>Оқыту — практика арқылы</h3><p>Бағдарламалау мен робототехниканы нақты жобалар мен жарыстар арқылы үйретемін: білім алушы өз қолымен жасағанын жақсы түсінеді.</p></div>
+  <div class="val"><h3>Технология — құрал</h3><p>Жасанды интеллект пен цифрлық платформалар мұғалімнің орнын баспайды, оның жұмысын күшейтеді. Осы ұстаныммен EdTech шешімдерін зерттеп, әзірлеймін.</p></div>
+  <div class="val"><h3>Әркімге мүмкіндік</h3><p>Инклюзивті білім беру мен көп деңгейлі дифференциация — әр білім алушыға өз қарқынымен даму жолын ашады.</p></div>
+ </div>
+ <div class="chips" id="dirs"></div>
+</div></section>
+
+<section class="band soft" id="path"><div class="wrap two">
+ <div><h2>Кәсіби жол</h2><ol class="tl" id="work"></ol></div>
+ <div><h2>Білімім</h2><ol class="tl" id="edu"></ol></div>
+</div></section>
+
+<section class="band" id="science"><div class="wrap">
+ <div class="head"><h2>Ғылыми жұмыстар</h2><p>Негізгі зерттеу бағытым — педагогтердің цифрлық құзыреттілігін үздіксіз дамытуға арналған адаптивті оқыту.</p></div>
+ <div class="grid" id="pubs"></div>
+</div></section>
+
+<section class="band soft" id="projects"><div class="wrap">
+ <div class="head"><h2>IT жобалар</h2><p>Сабақта және зерттеуде пайдалануға арналған бағдарламалық өнімдер. Олардың бесеуіне ҚР авторлық құқық объектісіне куәлік берілген.</p></div>
+ <div class="grid" id="proj"></div>
+</div></section>
+
+<section class="band" id="awards"><div class="wrap">
+ <div class="head"><h2>Марапаттар мен сарапшылық</h2><p>Мемлекеттік, қалалық және қоғамдық ұйымдардың бағалауы.</p></div>
+ <ul class="aw" id="aw"></ul>
+ <h3 class="sub">Шәкірттерімнің жетістіктері</h3>
+ <div class="grid" id="stud"></div>
+ <p class="note">Бұл жүлделер — білім алушылардың жетістігі, оларға жетекші ретінде дайындадым.</p>
+</div></section>
+
+<section class="band soft" id="growth"><div class="wrap">
+ <div class="head"><h2>Біліктілікті арттыру</h2><p>Үздіксіз оқу — педагог үшін кәсіби міндет.</p></div>
+ <table class="stack"><thead><tr><th>Жыл</th><th>Бағдарлама</th><th>Ұйым</th><th>Көлемі</th></tr></thead><tbody id="courses"></tbody></table>
+ <p class="note">Сонымен қатар Польшадағы Лингвистикалық-техникалық университетте ғылыми тағылымдамадан өттім.</p>
+</div></section>
+
+<section class="band" id="insta"><div class="wrap">
+ <div class="head"><h2>Instagram-дағы жарияланымдар</h2><p>Сабақтан, конференциялардан және жобалардан жаңалықтарымды осы парақшада бөлісемін.</p></div>
+ <div class="ig">
+  <a class="igcard" href="https://www.instagram.com/erzat_nusyratuly/">
+   <span class="igava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+   <b>@erzat_nusyratuly</b><span>Instagram парақшам</span><em>Жазылу →</em>
+  </a>
+  <div class="igframe"><iframe src="https://www.instagram.com/erzat_nusyratuly/embed" title="Instagram: @erzat_nusyratuly соңғы жарияланымдары" loading="lazy" scrolling="no"></iframe>
+   <p class="igfall">Жарияланымдар жүктелмесе, <a href="https://www.instagram.com/erzat_nusyratuly/">Instagram-да ашыңыз</a>.</p></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <div><h2>Бірге жұмыс істейік</h2><p>Ғылыми ынтымақтастық, бірлескен жоба, педагогтерге арналған семинар немесе информатика мен робототехника бойынша кеңес қажет болса, хабарласыңыз.</p></div>
+ <div class="cl">
+  <a href="mailto:erzat.en@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Электрондық пошта</small>erzat.en@gmail.com</span></a>
+  <a href="tel:+77070213767"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Телефон</small>+7 707 021 37 67</span></a>
+  <a href="https://www.instagram.com/erzat_nusyratuly/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span><small>Instagram</small>@erzat_nusyratuly</span></a>
+  <a href="https://wa.me/77070213767"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/></svg><span><small>WhatsApp</small>+7 707 021 37 67</span></a>
+ </div>
+</div></section>
+<footer>© <span id="y">2026</span> Мұсират Ерзат · Erzat Academy · erzat-academy.asia</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const dirs=["Білім беруді басқару","Информатиканы оқыту","Цифрлық білім беру","EdTech","Жасанды интеллект","Бағдарламалау","Деректер базасы","Робототехника","Инклюзивті білім беру","Ғылыми-зерттеу жұмысы"];
+$('dirs').innerHTML=dirs.map(d=>`<span>${d}</span>`).join('');
+const li=([y,r,o])=>`<li><span class="yr">${y}</span><h3>${r}</h3><p>${o}</p></li>`;
+$('work').innerHTML=[
+ ["2023 — қазір","Аға оқытушы","Абай атындағы Қазақ ұлттық педагогикалық университеті"],
+ ["2021–2023","Директордың өндірістік оқыту жөніндегі орынбасары","Алматы технология және флористика колледжі"],
+ ["2020–2021","Директордың оқу ісі жөніндегі орынбасары","Алматы технология және флористика колледжі"],
+ ["2016–2020","Оқу-өндірістік шебері","Алматы технология және флористика колледжі"],
+ ["2015–2016","Арнайы пәндер оқытушысы","Алматы электромеханикалық колледжі"],
+ ["2012–2015","Информатика пәнінің мұғалімі","«Абылай-Т» жекеменшік гимназиясы"]].map(li).join('');
+$('edu').innerHTML=[
+ ["Қазір","Докторантура, «8D01507 – Информатика»","Абай атындағы Қазақ ұлттық педагогикалық университеті"],
+ ["2018–2020","Магистратура, «6М011100 – Информатика»","Абай атындағы ҚазҰПУ · педагогика ғылымдарының магистрі"],
+ ["2008–2012","Бакалавриат, «Информатика»","Әл-Фараби атындағы Қазақ ұлттық университеті · жаратылыстану бакалавры"]].map(li).join('');
+$('pubs').innerHTML=[
+ ["2026 · Ғылыми мақала","Педагогтерді IT-микробіліктіліктерге оқытуға арналған адаптивті EdTech-платформалар: халықаралық және қазақстандық тәжірибеге шолу","Абай атындағы ҚазҰПУ хабаршысы, «Физика-математика ғылымдары» сериясы, №1 (93), 2026. Бірлескен авторлар: Е.Ы. Бидайбеков, Н.И. Пак, Н.Т. Ошанова, И.Т. Сәлғожа.","https://doi.org/10.51889/2959-5894.2026.93.1.026","DOI: 10.51889/2959-5894.2026.93.1.026"],
+ ["2026 · Конгресс","Педагогтердің цифрлық технологиялар саласында үздіксіз кәсіби дамуына арналған адаптивті микробіліктілік платформасын әзірлеудің тұжырымдамалық алғышарттары","Қазақстан математиктерінің бірінші конгресі, Шымкент, 2026."],
+ ["2022 · Халықаралық конференция","Ерекше білімді қажет ететін тұлғаларды оқытудағы көп деңгейлі дифференциация технологиясы","Халықаралық конференция жинағы, Конья, Түркия, 2022."],
+ ["2022 · Журнал","Авторлық әдістемелік материал","«Педагогикадағы инновациялар – Инновации в педагогике» республикалық ғылыми-әдістемелік журналы, №5, 2022."]]
+ .map(([m,t,s,u,l])=>`<article class="card"><div class="m">${m}</div><h3>${t}</h3><p>${s}</p>${u?`<a href="${u}">${l}</a>`:''}</article>`).join('');
+$('proj').innerHTML=[
+ ["100","100 Ойын","Куәлік № 82159 · 27.11.2026","Блум таксономиясына негізделген интерактивті оқу порталы: оқу мақсаттарын деңгей-деңгейімен меңгертетін дидактикалық ойындар. Авторлар ұжымымен бірге әзірленді."],
+ ["◇","Қазақ ою-өрнегі","Куәлік № 82154 · 27.11.2026","Қазақ ою-өрнегінің интерактивті конструкторы және оқу порталы. Авторлар ұжымымен бірге әзірленді."],
+ ["◎","Ата мұра ойындары","Куәлік № 82158 · 27.11.2026","Қазақтың ұлттық ойындарының интерактивті порталы. Авторлар ұжымымен бірге әзірленді."],
+ ["AI","CodeEval AI","Куәлік № 71539 · 06.05.2026","Генеративті жасанды интеллект негізінде студенттердің программалау есептерін шешу нәтижелерін бағалау жүйесі. Авторлар ұжымымен бірге әзірленді."],
+ ["</>","Education Robots","Куәлік № 75494 · 23.06.2026","«Робототехника және бағдарламалау» — робототехника мен бағдарламалауды оқытуға арналған бағдарлама. Авторлар ұжымымен бірге әзірленді."],
+ ["Aa","Ертегі әлемі","Веб-қосымша","Балаларға арналған ертегі оқу платформасы: ертегілер кітапханасы, оқу барысы, рейтинг және жетістіктер.","https://ertegi.erzat-academy.asia","ertegi.erzat-academy.asia →"]]
+ .map(([i,t,m,s,u,l])=>`<article class="card proj"><div class="ic">${i.replace('<','&lt;').replace('>','&gt;')}</div><h3>${t}</h3><div class="m">${m}</div><p>${s}</p>${u?`<a href="${u}">${l}</a>`:''}</article>`).join('');
+$('aw').innerHTML=[
+ ["ҚР Білім және ғылым министрі Асхат Аймағамбетовтің Алғыс хаты — техникалық және кәсіптік білім беру жүйесін дамытуға қосқан үлесі үшін, 2021",1],
+ ["«Қазақстан ұстазы» республикалық байқауының І дәрежелі дипломы, 2021",1],
+ ["«Қазақстан ұстазы» республикалық байқауының ІІ дәрежелі дипломы, 2022",1],
+ ["«Abilympics Almaty – 2022» чемпионатында «Робототехника» құзыреттілігі бойынша бас сарапшы",1],
+ ["DeafSkills Almaty – 2022 чемпионатында «Робототехника» құзыреттілігі бойынша бас сарапшы",1],
+ ["Алматы қаласы Білім басқармасы басшысының Құрмет грамоталары мен Алғыс хаттары"],
+ ["Қазақстан Республикасындағы адам құқықтары жөніндегі уәкілдің Алғыс хаты"],
+ ["«Қазақстан Республикасының Алтын кітабы – 2021» республикалық байқауының дипломы"],
+ ["«Abilympics Kazakhstan» ІІ ұлттық чемпионатын өткізуге және Қазақстандағы Abilympics қозғалысын дамытуға қосқан үлесі үшін Алғыс хаттар"],
+ ["TALAP республикалық форумында іс-тәжірибе бөліскені үшін Алғыс хат, 2022"],
+ ["Салалық қауымдастықтар мен кәсіптік білім беру ұйымдары одағы директорының Құрмет грамотасы"],
+ ["«Өрлеу» біліктілікті арттыру ұлттық орталығының Алғыс хаты"],
+ ["Нұрсұлтан Назарбаев қорының Алғыс хаттары — әлеуметтік жобалар мен «Аялаған алақан» инклюзивті фестиваліне қосқан үлесі үшін"],
+ ["«Тұран үміті – 2019» республикалық ғылыми жобалар байқауында білім алушының жұмысына жетекшілік еткені үшін Алғыс хат"],
+ ["Алматы қаласы Кәсіпкерлер палатасының Алғыс хаты"],
+ ["Алматы қаласы Алмалы ауданы Полиция басқармасы бастығының Алғыс хаты"],
+ ["«Азамат әлеуеті» жеке қайырымдылық қорының, «Жастар жолы» қоғамдық қорының және әлеуметтік қызмет көрсету ұйымдарының Алғыс хаттары"]]
+ .map(([t,s])=>`<li${s?' class="star"':''}>${t}</li>`).join('');
+$('stud').innerHTML=[["І орын","Abilympics Almaty, «Мобильді робот техникасы» құзыреттілігі"],["І орын","Labortech халықаралық «Robo Genius» байқауы"],["ІІІ орын","WorldSkills Almaty чемпионаты"],["ІІІ орын","«Turan College Science Project» ғылыми жобалар байқауы"],["Жүлделі орын","Abilympics Almaty, «Графикалық дизайн» құзыреттілігі"]]
+ .map(([p,t])=>`<article class="card"><div class="place">${p}</div><h3>${t}</h3></article>`).join('');
+$('courses').innerHTML=[
+ ["2025","Бағдарламалау: заманауи әдістер мен технологиялар","Абай атындағы ҚазҰПУ","72 сағат"],
+ ["2024","Деректер базасын жобалау мен басқарудың заманауи әдістері мен технологиялары","СПбГУП Алматы филиалы","72 сағат"],
+ ["2024","Инклюзивті білім беру жағдайында білім алушыларды педагогикалық-психологиялық қолдау","Білім мазмұнын дамыту институты","80 сағат"],
+ ["2024","Ақпараттық қауіпсіздік және цифрлық ортада дербес деректерді қорғау","СПбГУП Алматы филиалы","72 сағат"],
+ ["2022","Modern Education Forms and Methods: Research and Solutions","HABDER Lifelong Learning Academy","72 сағат"]]
+ .map(([y,t,o,h])=>`<tr><td class="n" data-l="Жыл">${y}</td><td data-l="Бағдарлама">${t}</td><td data-l="Ұйым">${o}</td><td class="n" data-l="Көлемі">${h}</td></tr>`).join('');
+/* typing code window */
+const src=[
+ ['k','class '],['f','Teacher'],['','(Researcher):\n'],
+ ['','  name  = '],['s','"Мұсират Ерзат"\n'],
+ ['','  role  = '],['s','"Аға оқытушы, ҚазҰПУ"\n'],
+ ['','  focus = ['],['s','"AI"'],['',', '],['s','"EdTech"'],['',',\n           '],['s','"Robotics"'],['',']\n\n'],
+ ['','  '],['k','def '],['f','teach'],['','(self, student):\n'],
+ ['c','    # әр шәкірттің өз жолы бар\n'],
+ ['','    '],['k','return '],['','student.grow()']];
+const pre=$('code');const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const full=src.map(([c,t])=>c?`<span class="${c}">${esc(t)}</span>`:esc(t)).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){pre.innerHTML=full+'<span class="cur"></span>'}else{
+ let seg=0,ch=0,done='';
+ const tick=()=>{if(seg>=src.length){pre.innerHTML=done+'<span class="cur"></span>';return}
+  const [c,t]=src[seg];ch++;const part=esc(t.slice(0,ch));
+  pre.innerHTML=done+(c?`<span class="${c}">${part}</span>`:part)+'<span class="cur"></span>';
+  if(ch>=t.length){done+=c?`<span class="${c}">${esc(t)}</span>`:esc(t);seg++;ch=0}
+  setTimeout(tick,t[ch-1]==='\n'?160:28)};
+ setTimeout(tick,500)}
+$('y').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
