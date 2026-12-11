@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Мұсират Ерзат — Erzat Academy</title>
-<meta name="claude:search" content="Информатика педагогі мен зерттеушінің жеке сайты: код редакторы түріндегі хедер мен портрет, мен туралы, кәсіби жол, ғылыми жарияланымдар, IT жобалар, марапаттар, біліктілік және байланыс. Көк-ақ түсті, IT және педагогика стиліндегі портфолио, визитка-сайт, резюме.">
+<meta name="claude:search" content="Информатика педагогі мен зерттеушінің жеке сайты: код редакторы түріндегі хедер мен портрет, мен туралы, кәсіби жол, ғылыми жарияланымдар, Erzat Academy курстары (жасанды интеллект, робототехника, IT біліктілікті арттыру), IT жобалар, марапаттар, біліктілік және байланыс. Көк-ақ түсті, IT және педагогика стиліндегі портфолио, визитка-сайт, резюме.">
 <meta name="description" content="Мұсират Ерзат — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Информатиканы оқыту, EdTech, жасанды интеллект, робототехника.">
 <meta property="og:title" content="Мұсират Ерзат — Erzat Academy">
 <meta property="og:description" content="Информатика педагогі және зерттеуші: EdTech, жасанды интеллект, робототехника.">
@@ -142,6 +142,24 @@ td.n{white-space:nowrap;font-weight:600}
 .igframe iframe{display:block;width:100%;height:clamp(520px,56vw,680px);border:0;position:relative;z-index:1;background:transparent}
 .igfall{position:absolute;inset:auto 0 0 0;margin:0;padding:14px;text-align:center;font-size:14px;color:var(--mute);z-index:0}
 @media(max-width:760px){.ig{grid-template-columns:minmax(0,1fr)}}
+.academy{background:linear-gradient(180deg,var(--soft),var(--bg) 70%)}
+.kick{display:inline-block;font:700 15px Montserrat,sans-serif;color:var(--acc);margin-bottom:8px}
+.course{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin:0 0 clamp(48px,6vw,80px)}
+.course.rev figure{order:2}
+.course figure{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(19,41,138,.18);aspect-ratio:3/2;background:var(--soft)}
+.course img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.course:hover img{transform:scale(1.03)}
+.ctag{display:inline-block;font:600 13px "JetBrains Mono",monospace;background:var(--blue);color:#fff;border-radius:8px;padding:4px 10px;margin-bottom:14px}
+.course h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;margin-bottom:14px}
+.course p{margin:0 0 16px;color:var(--mute)}
+.course h4{font:700 16px Montserrat,sans-serif;margin:4px 0 10px}
+.course ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.course li{position:relative;padding-left:28px}
+.course li:before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:5px;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.course .who{color:var(--ink);background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.academy .note a{color:var(--hi)}
+@media(max-width:860px){.course{grid-template-columns:minmax(0,1fr)}.course.rev figure{order:0}}
+@media(prefers-reduced-motion:reduce){.course img{transition:none}}
 footer{background:var(--deep);color:rgba(255,255,255,.78);padding:22px max(5vw,16px);font-size:14px;text-align:center}
 @media(max-width:960px){
  .hero .wrap,.about,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}
@@ -166,7 +184,7 @@ footer{background:var(--deep);color:rgba(255,255,255,.78);padding:22px max(5vw,1
 <nav aria-label="Негізгі мәзір"><div class="wrap">
  <a class="logo" href="#top"><i>{E}</i><b>Erzat Academy</b></a>
  <div class="links">
-  <a href="#about">Мен туралы</a><a href="#path">Тәжірибе</a><a href="#science">Ғылым</a><a href="#projects">Жобалар</a><a href="#awards">Марапаттар</a><a href="#growth">Біліктілік</a><a href="#insta">Instagram</a><a href="#contact">Байланыс</a>
+  <a href="#academy">Erzat Academy</a><a href="#about">Мен туралы</a><a href="#path">Тәжірибе</a><a href="#science">Ғылым</a><a href="#projects">Жобалар</a><a href="#awards">Марапаттар</a><a href="#growth">Біліктілік</a><a href="#insta">Instagram</a><a href="#contact">Байланыс</a>
  </div>
 </div></nav>
 
@@ -176,7 +194,7 @@ footer{background:var(--deep);color:rgba(255,255,255,.78);padding:22px max(5vw,1
    <span class="tag">Абай атындағы ҚазҰПУ · Алматы</span>
    <h1><span>Мұсират</span><span>Ерзат</span></h1>
    <p class="role">Информатика педагогі және зерттеуші. Болашақ IT-мұғалімдерді даярлаймын, жасанды интеллект пен EdTech құралдарын сабаққа енгіземін, педагогтерге арналған адаптивті цифрлық платформаларды зерттеймін.</p>
-   <div class="btns"><a class="btn p" href="#contact">Байланысу</a><a class="btn g" href="#about">Мен туралы</a></div>
+   <div class="btns"><a class="btn p" href="#academy">Курстар</a><a class="btn g" href="#about">Мен туралы</a></div>
   </div>
   <div class="stage">
    <div class="ide" aria-hidden="true">
@@ -195,6 +213,51 @@ footer{background:var(--deep);color:rgba(255,255,255,.78);padding:22px max(5vw,1
  <div class="stat"><b>5</b><span>жыл колледж басшылығында</span></div>
  <div class="stat"><b>4</b><span>ғылыми жарияланым</span></div>
  <div class="stat"><b>5</b><span>бағдарламаға авторлық куәлік</span></div>
+</div></section>
+
+<section class="band academy" id="academy"><div class="wrap">
+ <div class="head"><div><span class="kick">Erzat Academy</span><h2>Курстар мен бағыттар</h2></div>
+ <p>Erzat Academy — менің авторлық курстарым. Оларды педагогтерге, студенттер мен оқушыларға арнап жасадым. Курстар 2012 жылдан бергі педагогикалық тәжірибеме, университеттегі ғылыми зерттеуіме және робототехника чемпионаттарындағы сарапшылық жұмысыма сүйенеді.</p></div>
+
+ <article class="course">
+  <figure><img src="assets/course-ai.webp" alt="Ноутбукта нейрон желісі және ЖИ көмекшісінің белгішелері" width="1200" height="800" loading="lazy"></figure>
+  <div class="cbody">
+   <span class="ctag">ЖИ</span>
+   <h3>Жасанды интеллектті үйрету курстары</h3>
+   <p>Жасанды интеллект құралдарын күнделікті жұмыста және сабақта сауатты әрі қауіпсіз қолдануды үйретемін. Мәтін, сурет, презентация мен тест дайындауды, оқу материалын әр білім алушыға бейімдеуді нақты мысалдар арқылы меңгересіз.</p>
+   <h4>Не үйренесіз</h4>
+   <ul><li>Промпт жазу негіздері және ЖИ көмекшілерімен тиімді жұмыс</li><li>Сабақ жоспарын, тапсырма мен бағалау материалдарын ЖИ көмегімен дайындау</li><li>Сурет, презентация және бейнематериал жасайтын құралдар</li><li>ЖИ-ді академиялық адалдық пен этика талаптарына сай қолдану</li><li>Генеративті ЖИ негізінде шағын оқу қосымшасын жасау қадамдары</li></ul>
+   <p class="who"><b>Кімге арналған:</b> педагогтерге, студенттерге және ЖИ-ді жұмысында қолданғысы келетін барлық адамға.</p>
+   <a class="btn p" href="https://wa.me/77070213767?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20Erzat%20Academy-%D0%B4%D1%96%D2%A3%20%C2%AB%D0%96%D0%B0%D1%81%D0%B0%D0%BD%D0%B4%D1%8B%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%BB%D0%B5%D0%BA%D1%82%C2%BB%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Курсқа жазылу</a>
+  </div>
+ </article>
+
+ <article class="course rev">
+  <figure><img src="assets/course-robot.webp" alt="Конструктордан құрастырылған доңғалақты робот және блоктық бағдарламалау" width="1200" height="800" loading="lazy"></figure>
+  <div class="cbody">
+   <span class="ctag">Robotics</span>
+   <h3>Робототехника курсы</h3>
+   <p>Конструктордан нақты робот құрастырып, оны өз бағдарламаңызбен басқаруды үйренесіз. Курс Abilympics пен DeafSkills чемпионаттарындағы бас сарапшылық тәжірибеме және шәкірттерімді жарыстарда жүлделі орындарға дайындаған жұмысыма негізделген.</p>
+   <h4>Не үйренесіз</h4>
+   <ul><li>Робот құрастыру және механика негіздері</li><li>Датчиктермен және қозғалтқыштармен жұмыс</li><li>Блоктық бағдарламалаудан мәтіндік бағдарламалауға көшу</li><li>LEGO MINDSTORMS EV3 және UBTECH uKit жинақтарымен жұмыс</li><li>Жарыс тапсырмаларын шешу және өз жобаңды қорғау</li></ul>
+   <p class="who"><b>Кімге арналған:</b> оқушылар мен студенттерге, робототехника пәнін жүргізетін педагогтерге.</p>
+   <a class="btn p" href="https://wa.me/77070213767?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20Erzat%20Academy-%D0%B4%D1%96%D2%A3%20%C2%AB%D0%A0%D0%BE%D0%B1%D0%BE%D1%82%D0%BE%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0%C2%BB%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Курсқа жазылу</a>
+  </div>
+ </article>
+
+ <article class="course">
+  <figure><img src="assets/course-upskill.webp" alt="Педагогтер ноутбукпен оқу залында IT курсынан өтіп отыр" width="1200" height="800" loading="lazy"></figure>
+  <div class="cbody">
+   <span class="ctag">IT</span>
+   <h3>IT біліктілікті арттыру курстары</h3>
+   <p>Педагогтерге арналған IT-микробіліктілік курстары. Әр модуль қысқа әрі нақты бір цифрлық дағдыға арналған, сондықтан оны жұмыспен қатар меңгеруге болады. Бағдарламалар менің докторлық зерттеуімдегі адаптивті оқыту тәсіліне сүйенеді: әр педагог өз деңгейінен бастап, өз қарқынымен алға жылжиды.</p>
+   <h4>Не үйренесіз</h4>
+   <ul><li>Бағдарламалау негіздері және заманауи әдістер</li><li>Деректер базасын жобалау және басқару</li><li>Ақпараттық қауіпсіздік және дербес деректерді қорғау</li><li>Цифрлық білім беру платформалары мен EdTech құралдары</li><li>Инклюзивті білім берудегі цифрлық технологиялар</li></ul>
+   <p class="who"><b>Кімге арналған:</b> мектеп, колледж және жоғары оқу орындарының педагогтеріне.</p>
+   <a class="btn p" href="https://wa.me/77070213767?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20Erzat%20Academy-%D0%B4%D1%96%D2%A3%20%C2%ABIT%20%D0%B1%D1%96%D0%BB%D1%96%D0%BA%D1%82%D1%96%D0%BB%D1%96%D0%BA%D1%82%D1%96%20%D0%B0%D1%80%D1%82%D1%82%D1%8B%D1%80%D1%83%C2%BB%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Курсқа жазылу</a>
+  </div>
+ </article>
+ <p class="note">Курстың форматы, кестесі және бағасы туралы білу үшін WhatsApp арқылы немесе <a href="#contact">байланыс</a> бөліміндегі мекенжайлар бойынша хабарласыңыз.</p>
 </div></section>
 
 <section class="band" id="about"><div class="wrap">
