@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /_build/
+Sitemap: https://erzat-academy.asia/sitemap.xml
