@@ -2,7 +2,7 @@
 """Erzat Academy сайтын құрастыру.
 
 Іске қосу (репозиторий түбінен):  python3 _build/build.py
-Сайтта электрондық пошта көрсету үшін:  SITE_EMAIL=... python3 _build/build.py
+Сайтта электрондық пошта көрсету үшін: _build/email.txt файлына мекенжайды жазыңыз (немесе SITE_EMAIL айнымалысы).
 Барлық HTML беттері осы файлдағы мәтіннен жасалады.
 """
 import os, urllib.parse as up
@@ -14,6 +14,9 @@ SITE = "https://erzat-academy.asia/"
 PHONE = "+7 707 021 37 67"
 WA = "77070213767"
 MAIL = os.environ.get("SITE_EMAIL", "").strip()
+_mail_file = os.path.join(B, "email.txt")  # сайт иесі GitHub арқылы өзі жазатын файл
+if not MAIL and os.path.exists(_mail_file):
+    MAIL = open(_mail_file, encoding="utf8").read().strip()
 IG = "https://www.instagram.com/erzat_nusyratuly/"
 IGNAME = "@erzat_nusyratuly"
 PORTRAIT = "assets/erzat-portrait-2.webp"
