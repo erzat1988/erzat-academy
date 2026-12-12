@@ -248,9 +248,8 @@ def science():
 def projects():
     def row(p):
         meta = "".join(f"<span>{m}</span>" for m in p["meta"])
-        au = f'<p class="authors"><b>Авторлар ұжымы:</b> {p["a"]}</p>' if p["a"] else ""
         url = f'<a class="more" href="{p["url"]}">{p["ul"]}</a>' if p.get("url") else ""
-        return f'<article class="proj-row rv" id="{p["id"]}"><div class="ic">{p["ic"]}</div><div><h3>{p["t"]}</h3><div class="meta">{meta}</div><p>{p["d"]}</p>{au}{url}</div></article>'
+        return f'<article class="proj-row rv" id="{p["id"]}"><div class="ic">{p["ic"]}</div><div><h3>{p["t"]}</h3><div class="meta">{meta}</div><p>{p["d"]}</p>{url}</div></article>'
     chips = "".join(f'<a href="#{p["id"]}">{p["t"]}</a>' for p in PROJECTS)
     body = phero("IT жобалар","Сабақта және зерттеуде пайдалануға арналған бағдарламалық өнімдер. Олардың бесеуіне Қазақстан Республикасының авторлық құқық объектісіне куәлік берілген.",[("","Жобалар")],
                  f'<div class="jump">{chips}</div>') + f'''
