@@ -14,7 +14,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 }else rv.forEach(el=>el.classList.add('in'));
 const pre=$('#code');
 if(pre){
- const src=[['k','class '],['f','Teacher'],['','(Researcher):\n'],['','  name  = '],['s','"Мұсират Ерзат"\n'],['','  role  = '],['s','"Аға оқытушы, ҚазҰПУ"\n'],['','  focus = ['],['s','"AI"'],['',', '],['s','"EdTech"'],['',',\n           '],['s','"Robotics"'],['',']\n\n'],['','  '],['k','def '],['f','teach'],['','(self, student):\n'],['c','    # әр шәкірттің өз жолы бар\n'],['','    '],['k','return '],['','student.grow()']];
+ const src=[['k','class '],['f','Teacher'],['','(Researcher):\n'],['','  name  = '],['s','"Ерзат Нұсыратұлы"\n'],['','  role  = '],['s','"Аға оқытушы, ҚазҰПУ"\n'],['','  focus = ['],['s','"AI"'],['',', '],['s','"EdTech"'],['',',\n           '],['s','"Robotics"'],['',']\n\n'],['','  '],['k','def '],['f','teach'],['','(self, student):\n'],['c','    # әр шәкірттің өз жолы бар\n'],['','    '],['k','return '],['','student.grow()']];
  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  const sp=(c,t)=>c?`<span class="${c}">${esc(t)}</span>`:esc(t);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){pre.innerHTML=src.map(([c,t])=>sp(c,t)).join('')+'<span class="cur"></span>'}

@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 NAV = [("academy/","Erzat Academy"),("about/","Мен туралы"),("science/","Ғылым"),("projects/","Жобалар"),("awards/","Марапаттар")]
-VER = "5"
+VER = "6"
 
 def page(path, title, desc, body, active=None, search=""):
     depth = path.count("/")
@@ -12,7 +12,7 @@ def page(path, title, desc, body, active=None, search=""):
     links = "".join(f'<a href="{L(p)}"{" aria-current=page" if active==p else ""}>{n}</a>' for p,n in NAV)
     links += f'<a class="cta" href="{L("contact/")}"{" aria-current=page" if active=="contact/" else ""}>Байланыс</a>'
     canon = SITE + path.replace("index.html","")
-    full = title if title.startswith("Мұсират Ерзат") else f"{title} — Erzat Academy"
+    full = title if title.startswith("Ерзат Нұсыратұлы") else f"{title} — Erzat Academy"
     body = body.replace("{{P}}", pre)
     html = f'''<!DOCTYPE html>
 <html lang="kk">
@@ -42,7 +42,7 @@ def page(path, title, desc, body, active=None, search=""):
 </div></nav>
 {body}
 <footer><div class="fwrap">
- <span>© {date.today().year} Мұсират Ерзат · Erzat Academy</span>
+ <span>© {date.today().year} Ерзат Нұсыратұлы · Erzat Academy</span>
  <span class="fl"><a href="{L('academy/')}">Курстар</a><a href="{L('about/')}">Мен туралы</a><a href="{L('projects/')}">Жобалар</a><a href="{IG}">Instagram</a><a href="{L('contact/')}">Байланыс</a></span>
 </div></footer>
 <script src="{pre}assets/site.js?v={VER}"></script>
@@ -88,13 +88,13 @@ def home():
  <div class="wrap">
   <div class="htext">
    <span class="tag">Абай атындағы ҚазҰПУ · Алматы</span>
-   <h1><span>Мұсират</span><span>Ерзат</span></h1>
+   <h1><span>Ерзат</span><span>Нұсыратұлы</span></h1>
    <p class="role">Информатика педагогі және зерттеуші. Болашақ IT-мұғалімдерді даярлаймын, жасанды интеллект пен EdTech құралдарын сабаққа енгіземін, педагогтерге арналған адаптивті цифрлық платформаларды зерттеймін.</p>
    <div class="btns"><a class="btn p" href="{{{{P}}}}academy/">Курстарды көру</a><a class="btn g" href="{{{{P}}}}about/">Мен туралы</a></div>
   </div>
   <div class="stage">
    <div class="ide" aria-hidden="true"><div class="bar"><i></i><i></i><i></i>teacher.py</div><pre id="code"></pre></div>
-   <img src="{{{{P}}}}{PORTRAIT}" alt="Мұсират Ерзаттың портреті" width="900" height="869">
+   <img src="{{{{P}}}}{PORTRAIT}" alt="Ерзат Нұсыратұлының портреті" width="900" height="869">
    <div class="chip a"><b>2012</b>жылдан бері<br>білім беруде</div>
    <div class="chip b"><b>8D01507</b>докторант</div>
   </div>
@@ -118,7 +118,7 @@ def home():
  <div class="rv">
   <span class="kick">Мен туралы</span>
   <h2 style="margin-bottom:22px">Технология мен педагогиканы тоғыстырамын</h2>
-  <div class="lead"><p>Сәлеметсіз бе! Мен — Мұсират Ерзат, информатика педагогімін. Кәсіби жолымды 2012 жылы мектепте информатика мұғалімі болып бастадым, колледжде директордың орынбасарына дейін өстім, ал 2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын.</p>
+  <div class="lead"><p>Сәлеметсіз бе! Мен — Ерзат Нұсыратұлы, информатика педагогімін. Кәсіби жолымды 2012 жылы мектепте информатика мұғалімі болып бастадым, колледжде директордың орынбасарына дейін өстім, ал 2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын.</p>
   <p>«8D01507 – Информатика» бағдарламасы бойынша докторантурада педагогтерге арналған адаптивті EdTech-платформаларды зерттеймін.</p></div>
   <a class="more" href="{{{{P}}}}about/">Толық өмірбаян</a>
  </div>
@@ -143,8 +143,8 @@ def home():
  {igblock()}
 </div></section>
 {ctaband("Бірге жұмыс істейік","Курсқа жазылу, ғылыми ынтымақтастық, бірлескен жоба немесе семинар бойынша хабарласыңыз.","{{P}}contact/","Байланысу")}'''
-    return page("index.html","Мұсират Ерзат — Erzat Academy",
-        "Мұсират Ерзат — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.",
+    return page("index.html","Ерзат Нұсыратұлы — Erzat Academy",
+        "Ерзат Нұсыратұлы — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.",
         body, search="Информатика педагогінің көп бетті жеке сайты: код редакторы түріндегі хедер мен портрет, Erzat Academy курстары, мен туралы, ғылым, жобалар, марапаттар, байланыс. Көк-ақ IT және педагогика стиліндегі портфолио.")
 
 def academy():
@@ -158,7 +158,7 @@ def academy():
         f'''<section class="band academy"><div class="wrap">{rows}
  <p class="note">Курстың форматы, кестесі және бағасы туралы білу үшін <a href="{{{{P}}}}contact/">хабарласыңыз</a>.</p></div></section>'''
     return page("academy/index.html","Erzat Academy курстары",
-        "Erzat Academy: жасанды интеллект, робототехника және педагогтерге арналған IT біліктілікті арттыру курстары. Авторы — Мұсират Ерзат.", body, active="academy/")
+        "Erzat Academy: жасанды интеллект, робототехника және педагогтерге арналған IT біліктілікті арттыру курстары. Авторы — Ерзат Нұсыратұлы.", body, active="academy/")
 
 def course(c):
     mods = "".join(f'<div class="mod rv"><div class="ic">{ic(k)}</div><h3>{t}</h3><p>{d}</p></div>' for k,t,d in c["mods"])
@@ -179,12 +179,12 @@ def course(c):
 <section class="band soft" id="program"><div class="wrap"><h2 class="sec-title rv">Не үйренесіз</h2><div class="mods">{mods}</div></div></section>
 {extra}
 <section class="band"><div class="wrap">
- <div class="author rv"><img src="{{{{P}}}}{PORTRAIT}" alt="Мұсират Ерзат" width="160" height="160" loading="lazy">
-  <div><span class="kick">Курс авторы</span><h3 style="font-size:22px">Мұсират Ерзат</h3><p>Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты, педагогика ғылымдарының магистрі. 2012 жылдан бері білім беру саласында.</p><a class="more" href="{{{{P}}}}about/">Мен туралы</a></div></div>
+ <div class="author rv"><img src="{{{{P}}}}{PORTRAIT}" alt="Ерзат Нұсыратұлы" width="160" height="160" loading="lazy">
+  <div><span class="kick">Курс авторы</span><h3 style="font-size:22px">Ерзат Нұсыратұлы</h3><p>Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты, педагогика ғылымдарының магистрі. 2012 жылдан бері білім беру саласында.</p><a class="more" href="{{{{P}}}}about/">Мен туралы</a></div></div>
 </div></section>
 <section class="band soft"><div class="wrap"><h2 class="sec-title rv">Басқа курстар</h2><div class="grid">{others}</div></div></section>
 {ctaband("Курсқа жазылу","Курстың форматы, кестесі және бағасы туралы WhatsApp арқылы хабарласыңыз, толық ақпарат беремін.",signup(c),"WhatsApp-қа жазу")}'''
-    return page(f"academy/{c['slug']}/index.html", c["title"], c["short"]+" Erzat Academy, авторы — Мұсират Ерзат.", body, active="academy/")
+    return page(f"academy/{c['slug']}/index.html", c["title"], c["short"]+" Erzat Academy, авторы — Ерзат Нұсыратұлы.", body, active="academy/")
 
 def about():
     body = phero("Мен туралы","Информатика педагогі, зерттеуші және білім беру саласындағы басшы. Технология мен педагогиканы бір арнаға тоғыстырып, оқытуды заманауи әрі түсінікті етуге ұмтыламын.",[("","Мен туралы")],
@@ -192,7 +192,7 @@ def about():
 <section class="band"><div class="wrap">
  <div class="about">
   <div class="lead rv">
-   <p>Сәлеметсіз бе! Мен — Мұсират Ерзат, информатика педагогімін.</p>
+   <p>Сәлеметсіз бе! Мен — Ерзат Нұсыратұлы, информатика педагогімін.</p>
    <p>Кәсіби жолымды 2012 жылы «Абылай-Т» гимназиясында информатика мұғалімі болып бастадым. Кейін Алматы электромеханикалық колледжінде арнайы пәндерден сабақ бердім, Алматы технология және флористика колледжінде оқу-өндірістік шеберден директордың оқу ісі, кейін өндірістік оқыту жөніндегі орынбасарына дейін өстім.</p>
    <p>2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын. Болашақ информатика мұғалімдерін даярлаймын және «8D01507 – Информатика» бағдарламасы бойынша докторантурада педагогтерді IT-микробіліктіліктерге оқытатын адаптивті EdTech-платформаларды зерттеймін.</p>
    <p>Робототехника бойынша Abilympics пен DeafSkills чемпионаттарында бас сарапшы болдым. Ерекше білім беру қажеттілігі бар білім алушылармен жұмыс — мен үшін маңызды бағыт: технология әр баланың мүмкіндігін ашуға қызмет етуі керек деп санаймын.</p>
@@ -218,14 +218,14 @@ def about():
  <div class="rv"><h2>Білімім</h2><ol class="tl">{tl(EDU)}</ol></div>
 </div></section>
 {ctaband("Ғылыми жұмыстарым","Жарияланымдарым мен зерттеу бағытым туралы толығырақ.","{{P}}science/","Ғылым бетіне өту")}'''
-    return page("about/index.html","Мен туралы","Мұсират Ерзаттың өмірбаяны: кәсіби жолы, білімі, тілдер және ұстанымдары.", body, active="about/")
+    return page("about/index.html","Мен туралы","Ерзат Нұсыратұлының өмірбаяны: кәсіби жолы, білімі, тілдер және ұстанымдары.", body, active="about/")
 
 def science():
     def pub(m,t,s,u,l):
         a = f'<a href="{u}">{l}</a>' if u else ""
         return f'<article class="card rv"><div class="m">{m}</div><h3>{t}</h3><p>{s}</p>{a}</article>'
     def book(b):
-        return f'''<article class="book rv"><div class="cover {b["c"]}"><span class="ic">{b["ic"]}</span><b>{b["t"]}</b><small>Мұсират Ерзат · Алматы, 2022</small></div>
+        return f'''<article class="book rv"><div class="cover {b["c"]}"><span class="ic">{b["ic"]}</span><b>{b["t"]}</b><small>Ерзат Нұсыратұлы · Алматы, 2022</small></div>
   <div class="bi"><h3>{b["t"]}</h3><p class="sub">{b["sub"]}</p><p>{b["d"]}</p><div class="meta"><span>{b["pages"]} бет</span><span>ISBN {b["isbn"]}</span></div></div></article>'''
     body = phero("Ғылыми жұмыстар","Негізгі зерттеу бағытым — педагогтердің цифрлық құзыреттілігін үздіксіз дамытуға арналған адаптивті оқыту және IT-микробіліктіліктер.",[("","Ғылым")]) + f'''
 <section class="band"><div class="wrap two">
@@ -240,10 +240,10 @@ def science():
  </dl></aside>
 </div></section>
 <section class="band soft"><div class="wrap"><div class="head rv"><h2>Жарияланымдар</h2><p>Ғылыми мақалалар, конференция баяндамалары және республикалық басылымдардағы әдістемелік мақалалар.</p></div><div class="grid">{"".join(pub(*p) for p in PUBS)}</div></div></section>
-<section class="band" id="books"><div class="wrap"><div class="head rv"><h2>Оқу-әдістемелік құралдар</h2><p>Алматы технология және флористика колледжінің әдістемелік кеңесі ұсынған, ISBN берілген авторлық құралдар (құрастырушы — Мұсират Ерзат, 2022).</p></div>
+<section class="band" id="books"><div class="wrap"><div class="head rv"><h2>Оқу-әдістемелік құралдар</h2><p>Алматы технология және флористика колледжінің әдістемелік кеңесі ұсынған, ISBN берілген авторлық құралдар (құрастырушы — Ерзат Нұсыратұлы, 2022).</p></div>
  <div class="books">{"".join(book(b) for b in BOOKS)}</div></div></section>
 {ctaband("IT жобаларым","Зерттеу нәтижесінде әзірленген бағдарламалар мен порталдар.","{{P}}projects/","Жобаларды көру")}'''
-    return page("science/index.html","Ғылыми жұмыстар","Мұсират Ерзаттың ғылыми жарияланымдары мен зерттеу бағыты: адаптивті EdTech-платформалар, IT-микробіліктіліктер, инклюзивті білім беру.", body, active="science/")
+    return page("science/index.html","Ғылыми жұмыстар","Ерзат Нұсыратұлының ғылыми жарияланымдары мен зерттеу бағыты: адаптивті EdTech-платформалар, IT-микробіліктіліктер, инклюзивті білім беру.", body, active="science/")
 
 def projects():
     def row(p):
@@ -255,7 +255,7 @@ def projects():
                  f'<div class="jump">{chips}</div>') + f'''
 <section class="band"><div class="wrap">{"".join(row(p) for p in PROJECTS)}</div></section>
 {ctaband("Бірлескен жоба жасайық","Білім беруге арналған цифрлық өнім, портал немесе ЖИ-шешім бойынша идеяңыз болса, хабарласыңыз.","{{P}}contact/","Байланысу")}'''
-    return page("projects/index.html","IT жобалар","Мұсират Ерзаттың IT жобалары: 100 Ойын, Қазақ ою-өрнегі, Ата мұра ойындары, CodeEval AI, Education Robots, Ертегі әлемі.", body, active="projects/")
+    return page("projects/index.html","IT жобалар","Ерзат Нұсыратұлының IT жобалары: 100 Ойын, Қазақ ою-өрнегі, Ата мұра ойындары, CodeEval AI, Education Robots, Ертегі әлемі.", body, active="projects/")
 
 def awards():
     lab = dict(AWARD_CATS)
@@ -292,7 +292,7 @@ def awards():
  <button type="button" class="lb-n" aria-label="Келесі">›</button>
 </div>
 {ctaband("Робототехника курсы","Шәкірттерімді жарыстарға дайындаған тәжірибем негізінде жасалған курс.","{{P}}academy/robotics/","Курс туралы")}'''
-    return page("awards/index.html","Марапаттар","Мұсират Ерзаттың марапаттары мен алғыс хаттары: министрдің Алғысы, «Қазақстан ұстазы» дипломдары, Abilympics пен DeafSkills бас сарапшысы, шәкірттердің жетістіктері.", body, active="awards/")
+    return page("awards/index.html","Марапаттар","Ерзат Нұсыратұлының марапаттары мен алғыс хаттары: министрдің Алғысы, «Қазақстан ұстазы» дипломдары, Abilympics пен DeafSkills бас сарапшысы, шәкірттердің жетістіктері.", body, active="awards/")
 
 def contact():
     opts = "".join(f"<option>{c['title']}</option>" for c in COURSES) + "<option>Ғылыми ынтымақтастық</option><option>Бірлескен жоба</option><option>Семинар немесе дәріс</option><option>Басқа сұрақ</option>"
@@ -312,7 +312,7 @@ def contact():
  <div class="head rv"><h2>Instagram</h2><p>Сабақтан, конференциялардан және жобалардан жаңалықтарымды осы парақшада бөлісемін.</p></div>
  {igblock("Instagram парақшам")}
 </div></section>'''
-    return page("contact/index.html","Байланыс","Мұсират Ерзатпен байланыс: WhatsApp, телефон, Instagram.", body, active="contact/")
+    return page("contact/index.html","Байланыс","Ерзат Нұсыратұлымен байланыс: WhatsApp, телефон, Instagram.", body, active="contact/")
 
 def notfound():
     body = phero("Бет табылмады","Сіз іздеген бет жоқ немесе басқа мекенжайға көшірілген.",[("","404")],
