@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 NAV = [("academy/","Erzat Academy"),("about/","Мен туралы"),("science/","Ғылым"),("projects/","Жобалар"),("awards/","Марапаттар")]
-VER = "4"
+VER = "5"
 
 def page(path, title, desc, body, active=None, search=""):
     depth = path.count("/")
@@ -103,7 +103,8 @@ def home():
 <section class="stats" aria-label="Қысқаша көрсеткіштер"><div class="wrap">
  <div class="stat"><b>14+</b><span>жыл педагогикалық тәжірибе</span></div>
  <div class="stat"><b>5</b><span>жыл колледж басшылығында</span></div>
- <div class="stat"><b>4</b><span>ғылыми жарияланым</span></div>
+ <div class="stat"><b>{len(PUBS)}</b><span>ғылыми-әдістемелік жарияланым</span></div>
+ <div class="stat"><b>{len(AWARDS)}</b><span>марапат пен алғыс хат</span></div>
  <div class="stat"><b>5</b><span>бағдарламаға авторлық куәлік</span></div>
 </div></section>
 
@@ -131,9 +132,9 @@ def home():
 
 <section class="band soft"><div class="wrap">
  <div class="hl">
-  <a class="card link rv" href="{{{{P}}}}science/"><b class="big">4</b><h3>Ғылыми жарияланым</h3><p>Соңғысы: адаптивті EdTech-платформалар туралы мақала, ҚазҰПУ хабаршысы, 2026.</p><span class="more">Ғылым</span></a>
+  <a class="card link rv" href="{{{{P}}}}science/"><b class="big">{len(PUBS)}</b><h3>Жарияланым және {len(BOOKS)} оқу құралы</h3><p>Соңғысы: адаптивті EdTech-платформалар туралы мақала, ҚазҰПУ хабаршысы, 2026. Робототехника мен информатика бойынша ISBN берілген оқу-әдістемелік құралдар.</p><span class="more">Ғылым</span></a>
   <a class="card link rv" href="{{{{P}}}}projects/"><b class="big">6</b><h3>IT жоба</h3><p>CodeEval AI, Education Robots, «100 Ойын» және басқалары. Бесеуіне авторлық куәлік берілген.</p><span class="more">Жобалар</span></a>
-  <a class="card link rv" href="{{{{P}}}}awards/"><b class="big">І</b><h3>«Қазақстан ұстазы»</h3><p>Республикалық байқаудың І дәрежелі дипломы, 2021. Министрдің Алғыс хаты және басқа марапаттар.</p><span class="more">Марапаттар</span></a>
+  <a class="card link rv" href="{{{{P}}}}awards/"><b class="big">{len(AWARDS)}</b><h3>Марапат пен алғыс хат</h3><p>Министрдің Алғысы, «Қазақстан ұстазы» журналының І дәрежелі дипломдары, Abilympics пен DeafSkills бас сарапшысы. Барлығы құжаттарымен.</p><span class="more">Марапаттар</span></a>
  </div>
 </div></section>
 
@@ -186,7 +187,6 @@ def course(c):
     return page(f"academy/{c['slug']}/index.html", c["title"], c["short"]+" Erzat Academy, авторы — Мұсират Ерзат.", body, active="academy/")
 
 def about():
-    tbl = "".join(f'<tr><td class="n" data-l="Жыл">{y}</td><td data-l="Бағдарлама">{t}</td><td data-l="Ұйым">{o}</td><td class="n" data-l="Көлемі">{h}</td></tr>' for y,t,o,h in COURSES_DONE)
     body = phero("Мен туралы","Информатика педагогі, зерттеуші және білім беру саласындағы басшы. Технология мен педагогиканы бір арнаға тоғыстырып, оқытуды заманауи әрі түсінікті етуге ұмтыламын.",[("","Мен туралы")],
                  '<div class="btns"><a class="btn p" href="{{P}}contact/">Байланысу</a></div>') + f'''
 <section class="band"><div class="wrap">
@@ -217,18 +217,16 @@ def about():
  <div class="rv"><h2>Кәсіби жол</h2><ol class="tl">{tl(WORK)}</ol></div>
  <div class="rv"><h2>Білімім</h2><ol class="tl">{tl(EDU)}</ol></div>
 </div></section>
-<section class="band"><div class="wrap">
- <div class="head rv"><h2>Біліктілікті арттыру</h2><p>Үздіксіз оқу — педагог үшін кәсіби міндет.</p></div>
- <table class="stack rv"><thead><tr><th>Жыл</th><th>Бағдарлама</th><th>Ұйым</th><th>Көлемі</th></tr></thead><tbody>{tbl}</tbody></table>
- <p class="note">Сонымен қатар Польшадағы Лингвистикалық-техникалық университетте ғылыми тағылымдамадан өттім.</p>
-</div></section>
 {ctaband("Ғылыми жұмыстарым","Жарияланымдарым мен зерттеу бағытым туралы толығырақ.","{{P}}science/","Ғылым бетіне өту")}'''
-    return page("about/index.html","Мен туралы","Мұсират Ерзаттың өмірбаяны: кәсіби жолы, білімі, біліктілікті арттыру курстары, тілдер және ұстанымдары.", body, active="about/")
+    return page("about/index.html","Мен туралы","Мұсират Ерзаттың өмірбаяны: кәсіби жолы, білімі, тілдер және ұстанымдары.", body, active="about/")
 
 def science():
     def pub(m,t,s,u,l):
         a = f'<a href="{u}">{l}</a>' if u else ""
         return f'<article class="card rv"><div class="m">{m}</div><h3>{t}</h3><p>{s}</p>{a}</article>'
+    def book(b):
+        return f'''<article class="book rv"><div class="cover {b["c"]}"><span class="ic">{b["ic"]}</span><b>{b["t"]}</b><small>Мұсират Ерзат · Алматы, 2022</small></div>
+  <div class="bi"><h3>{b["t"]}</h3><p class="sub">{b["sub"]}</p><p>{b["d"]}</p><div class="meta"><span>{b["pages"]} бет</span><span>ISBN {b["isbn"]}</span></div></div></article>'''
     body = phero("Ғылыми жұмыстар","Негізгі зерттеу бағытым — педагогтердің цифрлық құзыреттілігін үздіксіз дамытуға арналған адаптивті оқыту және IT-микробіліктіліктер.",[("","Ғылым")]) + f'''
 <section class="band"><div class="wrap two">
  <div class="lead rv"><h2 class="sec-title">Зерттеу бағыты</h2>
@@ -237,11 +235,13 @@ def science():
  <aside class="facts rv"><dl>
   <dt>Докторантура</dt><dd>«8D01507 – Информатика», Абай атындағы ҚазҰПУ</dd>
   <dt>Ғылыми дәрежесі</dt><dd>Педагогика ғылымдарының магистрі</dd>
-  <dt>Тағылымдама</dt><dd>Лингвистикалық-техникалық университет, Польша</dd>
+  <dt>Жарияланымдар</dt><dd>{len(PUBS)} мақала мен баяндама, {len(BOOKS)} оқу-әдістемелік құрал</dd>
   <dt>Авторлық куәліктер</dt><dd>5 компьютерлік бағдарлама</dd>
  </dl></aside>
 </div></section>
-<section class="band soft"><div class="wrap"><h2 class="sec-title rv">Жарияланымдар</h2><div class="grid">{"".join(pub(*p) for p in PUBS)}</div></div></section>
+<section class="band soft"><div class="wrap"><div class="head rv"><h2>Жарияланымдар</h2><p>Ғылыми мақалалар, конференция баяндамалары және республикалық басылымдардағы әдістемелік мақалалар.</p></div><div class="grid">{"".join(pub(*p) for p in PUBS)}</div></div></section>
+<section class="band" id="books"><div class="wrap"><div class="head rv"><h2>Оқу-әдістемелік құралдар</h2><p>Алматы технология және флористика колледжінің әдістемелік кеңесі ұсынған, ISBN берілген авторлық құралдар (құрастырушы — Мұсират Ерзат, 2022).</p></div>
+ <div class="books">{"".join(book(b) for b in BOOKS)}</div></div></section>
 {ctaband("IT жобаларым","Зерттеу нәтижесінде әзірленген бағдарламалар мен порталдар.","{{P}}projects/","Жобаларды көру")}'''
     return page("science/index.html","Ғылыми жұмыстар","Мұсират Ерзаттың ғылыми жарияланымдары мен зерттеу бағыты: адаптивті EdTech-платформалар, IT-микробіліктіліктер, инклюзивті білім беру.", body, active="science/")
 
@@ -258,24 +258,41 @@ def projects():
     return page("projects/index.html","IT жобалар","Мұсират Ерзаттың IT жобалары: 100 Ойын, Қазақ ою-өрнегі, Ата мұра ойындары, CodeEval AI, Education Robots, Ертегі әлемі.", body, active="projects/")
 
 def awards():
-    aw = "".join(f'<li{" class=star" if s else ""}>{t}</li>' for t,s in AWARDS)
-    st = "".join(f'<article class="card rv"><div class="place">{p}</div><h3>{t}</h3></article>' for p,t in STUD)
-    body = phero("Марапаттар мен сарапшылық","Мемлекеттік, қалалық және қоғамдық ұйымдардың бағалауы, чемпионаттардағы сарапшылық жұмыс және шәкірттерімнің жетістіктері.",[("","Марапаттар")]) + f'''
+    lab = dict(AWARD_CATS)
+    def fig(i,x):
+        k,y,c,t,title,why = x
+        yy = y if y.isdigit() else ""
+        return (f'<figure class="aw-card rv" data-cat="{c}"><button type="button" data-i="{i}" data-src="{{{{P}}}}assets/awards/{k}.webp" aria-label="Үлкейту: {title}">'
+                f'<img src="{{{{P}}}}assets/awards/t/{k}.webp" alt="{title}" loading="lazy" decoding="async"></button>'
+                f'<figcaption><span class="awt">{t}{" · "+yy if yy else ""}</span><b>{title}</b>{"<span class=why>"+why+"</span>" if why else ""}</figcaption></figure>')
+    cnt = {c:sum(1 for x in AWARDS if x[2]==c) for c,_ in AWARD_CATS}; cnt["all"]=len(AWARDS)
+    chips = "".join(f'<button type="button" class="fchip{" on" if c=="all" else ""}" data-f="{c}" aria-pressed="{"true" if c=="all" else "false"}">{n} <i>{cnt[c]}</i></button>' for c,n in AWARD_CATS)
+    gal = "".join(fig(i,x) for i,x in enumerate(AWARDS))
+    st = "".join(f'<article class="card rv"><div class="place">{p}</div><h3>{t}</h3><div class="m">{y}</div></article>' for p,t,y in STUD)
+    body = phero("Марапаттар мен алғыс хаттар","Мемлекеттік, қалалық және қоғамдық ұйымдардың бағалауы, чемпионаттардағы сарапшылық жұмыс және шәкірттерімнің жетістіктері. Әр құжатты басып, үлкейтіп көруге болады.",[("","Марапаттар")]) + f'''
 <section class="band"><div class="wrap">
  <div class="hl" style="margin-bottom:44px">
-  <div class="card rv"><b class="big">І</b><h3>«Қазақстан ұстазы», 2021</h3><p>Республикалық байқаудың І дәрежелі дипломы. 2022 жылы — ІІ дәрежелі диплом.</p></div>
-  <div class="card rv"><b class="big">2021</b><h3>Министрдің Алғыс хаты</h3><p>Техникалық және кәсіптік білім беру жүйесін дамытуға қосқан үлесі үшін.</p></div>
-  <div class="card rv"><b class="big">2022</b><h3>Бас сарапшы</h3><p>Abilympics Almaty және DeafSkills Almaty, «Робототехника» құзыреттілігі.</p></div>
+  <div class="card rv"><b class="big">2021</b><h3>Министрдің Алғысы</h3><p>ҚР Білім және ғылым министрі А. Аймағамбетов — ТжКБ жүйесін дамытуға қосқан жеке үлесі үшін.</p></div>
+  <div class="card rv"><b class="big">І</b><h3>«Қазақстан ұстазы»</h3><p>Республикалық журналдың І дәрежелі дипломдары, 2021 және 2022 жылдар.</p></div>
+  <div class="card rv"><b class="big">2022</b><h3>Бас сарапшы</h3><p>Abilympics Almaty және DeafSkills Almaty чемпионаттары, «Робототехника» құзыреттілігі.</p></div>
  </div>
- <h2 class="sec-title rv">Барлық марапаттар</h2>
- <ul class="aw">{aw}</ul>
+ <div class="head rv"><h2>Барлық марапаттар</h2><p>{len(AWARDS)} құжат, жылы бойынша реттелген.</p></div>
+ <div class="filters rv" role="group" aria-label="Марапат түрі">{chips}</div>
+ <div class="awg" id="awg">{gal}</div>
 </div></section>
 <section class="band soft"><div class="wrap">
- <h2 class="sec-title rv">Шәкірттерімнің жетістіктері</h2><div class="grid">{st}</div>
- <p class="note">Бұл жүлделер — білім алушылардың жетістігі, оларға жетекші ретінде дайындадым.</p>
+ <div class="head rv"><h2>Шәкірттерімнің жетістіктері</h2><p>Жетекшілік еткен және жарысқа дайындаған білім алушыларымның нәтижелері.</p></div>
+ <div class="grid">{st}</div>
+ <p class="note">Бұл жүлделер — білім алушылардың жетістігі. Шәкірттердің жеке деректерін қорғау үшін дипломдардың суреттері жарияланбады.</p>
 </div></section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Құжатты қарау">
+ <button type="button" class="lb-x" aria-label="Жабу">×</button>
+ <button type="button" class="lb-p" aria-label="Алдыңғы">‹</button>
+ <figure><img alt=""><figcaption></figcaption></figure>
+ <button type="button" class="lb-n" aria-label="Келесі">›</button>
+</div>
 {ctaband("Робототехника курсы","Шәкірттерімді жарыстарға дайындаған тәжірибем негізінде жасалған курс.","{{P}}academy/robotics/","Курс туралы")}'''
-    return page("awards/index.html","Марапаттар","Мұсират Ерзаттың марапаттары: «Қазақстан ұстазы» дипломдары, министрдің Алғыс хаты, Abilympics пен DeafSkills бас сарапшысы, шәкірттердің жетістіктері.", body, active="awards/")
+    return page("awards/index.html","Марапаттар","Мұсират Ерзаттың марапаттары мен алғыс хаттары: министрдің Алғысы, «Қазақстан ұстазы» дипломдары, Abilympics пен DeafSkills бас сарапшысы, шәкірттердің жетістіктері.", body, active="awards/")
 
 def contact():
     opts = "".join(f"<option>{c['title']}</option>" for c in COURSES) + "<option>Ғылыми ынтымақтастық</option><option>Бірлескен жоба</option><option>Семинар немесе дәріс</option><option>Басқа сұрақ</option>"

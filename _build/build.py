@@ -61,7 +61,7 @@ def contacts(light=False):
   <a href="{IG}">{SOC["ig"]}<span><small>Instagram</small>{IGNAME}</span></a>
  </div>'''
 
-from content import COURSES, WORK, EDU, COURSES_DONE, PUBS, PROJECTS, AWARDS, STUD, DIRS  # noqa: E402
+from content import COURSES, WORK, EDU, PUBS, BOOKS, PROJECTS, AWARDS, AWARD_CATS, STUD, DIRS  # noqa: E402
 from pages import build_all  # noqa: E402
 
 if __name__ == "__main__":
