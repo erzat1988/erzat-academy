@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 NAV = [("academy/","Erzat Academy"),("about/","Мен туралы"),("science/","Ғылым"),("projects/","Жобалар"),("awards/","Марапаттар")]
-VER = "3"
+VER = "4"
 
 def page(path, title, desc, body, active=None, search=""):
     depth = path.count("/")
