@@ -334,11 +334,29 @@ def seo(urls):
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
     open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nDisallow: /_build/\nSitemap: {SITE}sitemap.xml\n")
+    llms()
+
+def llms():
+    """llms.txt: ChatGPT сияқты ЖИ-ассистенттер сайтты оңай оқуы үшін бүкіл мазмұнның мәтіндік нұсқасы."""
+    L = ["# Ерзат Нұсыратұлы — Erzat Academy", "",
+         "> Информатика педагогі, Абай атындағы Қазақ ұлттық педагогикалық университетінің аға оқытушысы, «8D01507 – Информатика» докторанты, педагогика ғылымдарының магистрі. Erzat Academy авторы: жасанды интеллект, робототехника және педагогтерге арналған IT біліктілікті арттыру курстары. Алматы, Қазақстан.", "",
+         f"Сайт: {SITE}", f"Байланыс: телефон / WhatsApp {PHONE}" + (f", пошта {MAIL}" if MAIL else "") + f", Instagram {IG}", "",
+         "## Беттер"] + [f"- {u}" for u in PAGES_FOR_LLMS] + ["", "## Кәсіби жол"]
+    L += [f"- {y}: {t} — {o}" for y,t,o in WORK] + ["", "## Білімі"] + [f"- {y}: {t} — {o}" for y,t,o in EDU]
+    L += ["", "## Erzat Academy курстары"] + [f"- {c['title']}: {c['short']} ({SITE}academy/{c['slug']}/)" for c in COURSES]
+    L += ["", "## Жарияланымдар"] + [f"- {m}. «{t.strip('«»')}». {d}" + (f" {u}" if u else "") for m,t,d,u,_ in PUBS]
+    L += ["", "## Оқу-әдістемелік құралдар"] + [f"- «{b['t']}», Алматы, 2022, {b['pages']} бет, ISBN {b['isbn']}. {b['d']}" for b in BOOKS]
+    L += ["", "## IT жобалар және авторлық куәліктер"] + [f"- {x['t']} ({', '.join(x['meta'])}): {x['d']}" + (f" {x['url']}" if x.get('url') else "") for x in PROJECTS]
+    L += ["", "## Марапаттар мен алғыс хаттар"] + [f"- {y if y.isdigit() else 'Жылы көрсетілмеген'}: {t} — {ti}" + (f" ({w})" if w else "") for k,y,c,t,ti,w in AWARDS]
+    L += ["", "## Шәкірттердің жетістіктері (жетекшісі — Ерзат Нұсыратұлы)"] + [f"- {p}: {t} ({y})" for p,t,y in STUD]
+    L += ["", "## Кәсіби бағыттар", ", ".join(DIRS), ""]
+    open(os.path.join(ROOT,"llms.txt"),"w",encoding="utf8").write("\n".join(L))
 
 def build_all(G):
     globals().update({k:v for k,v in G.items() if not k.startswith("__")})
     assets()
     urls = [home(), academy()] + [course(c) for c in COURSES] + [about(), science(), projects(), awards(), contact()]
     notfound()
+    globals()["PAGES_FOR_LLMS"] = urls
     seo(urls)
     print("built", len(urls), "pages", "(email shown)" if MAIL else "(no email)")
