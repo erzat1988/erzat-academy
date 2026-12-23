@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 NAV = [("academy/","Erzat Academy"),("about/","Мен туралы"),("science/","Ғылым"),("projects/","Жобалар"),("awards/","Марапаттар")]
-VER = "6"
+VER = "7"
 
 def page(path, title, desc, body, active=None, search=""):
     depth = path.count("/")
@@ -133,7 +133,7 @@ def home():
 <section class="band soft"><div class="wrap">
  <div class="hl">
   <a class="card link rv" href="{{{{P}}}}science/"><b class="big">{len(PUBS)}</b><h3>Жарияланым және {len(BOOKS)} оқу құралы</h3><p>Соңғысы: адаптивті EdTech-платформалар туралы мақала, ҚазҰПУ хабаршысы, 2026. Робототехника мен информатика бойынша ISBN берілген оқу-әдістемелік құралдар.</p><span class="more">Ғылым</span></a>
-  <a class="card link rv" href="{{{{P}}}}projects/"><b class="big">6</b><h3>IT жоба</h3><p>CodeEval AI, Education Robots, «100 Ойын» және басқалары. Бесеуіне авторлық куәлік берілген.</p><span class="more">Жобалар</span></a>
+  <a class="card link rv" href="{{{{P}}}}projects/"><b class="big">{len(PROJECTS)}</b><h3>IT жоба</h3><p>IT Қадам платформасы, CodeEval AI, Education Robots, «Абай әлемі», «100 Ойын» және басқалары. Бесеуіне авторлық куәлік берілген.</p><span class="more">Жобалар</span></a>
   <a class="card link rv" href="{{{{P}}}}awards/"><b class="big">{len(AWARDS)}</b><h3>Марапат пен алғыс хат</h3><p>Министрдің Алғысы, «Қазақстан ұстазы» журналының І дәрежелі дипломдары, Abilympics пен DeafSkills бас сарапшысы. Барлығы құжаттарымен.</p><span class="more">Марапаттар</span></a>
  </div>
 </div></section>
@@ -251,11 +251,11 @@ def projects():
         url = f'<a class="more" href="{p["url"]}">{p["ul"]}</a>' if p.get("url") else ""
         return f'<article class="proj-row rv" id="{p["id"]}"><div class="ic">{p["ic"]}</div><div><h3>{p["t"]}</h3><div class="meta">{meta}</div><p>{p["d"]}</p>{url}</div></article>'
     chips = "".join(f'<a href="#{p["id"]}">{p["t"]}</a>' for p in PROJECTS)
-    body = phero("IT жобалар","Сабақта және зерттеуде пайдалануға арналған бағдарламалық өнімдер. Олардың бесеуіне Қазақстан Республикасының авторлық құқық объектісіне куәлік берілген.",[("","Жобалар")],
+    body = phero("IT жобалар","Сабақта және зерттеуде пайдалануға арналған бағдарламалар, оқу платформалары мен сайттар. Олардың бесеуіне Қазақстан Республикасының авторлық құқық объектісіне куәлік берілген.",[("","Жобалар")],
                  f'<div class="jump">{chips}</div>') + f'''
 <section class="band"><div class="wrap">{"".join(row(p) for p in PROJECTS)}</div></section>
 {ctaband("Бірлескен жоба жасайық","Білім беруге арналған цифрлық өнім, портал немесе ЖИ-шешім бойынша идеяңыз болса, хабарласыңыз.","{{P}}contact/","Байланысу")}'''
-    return page("projects/index.html","IT жобалар","Ерзат Нұсыратұлының IT жобалары: 100 Ойын, Қазақ ою-өрнегі, Ата мұра ойындары, CodeEval AI, Education Robots, Ертегі әлемі.", body, active="projects/")
+    return page("projects/index.html","IT жобалар","Ерзат Нұсыратұлының IT жобалары: IT Қадам, Абай әлемі, Сөз мұрасы, 100 Ойын, Қазақ ою-өрнегі, Ата мұра ойындары, CodeEval AI, Education Robots, Ертегі әлемі.", body, active="projects/")
 
 def awards():
     lab = dict(AWARD_CATS)
