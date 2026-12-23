@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 NAV = [("academy/","Erzat Academy"),("about/","Мен туралы"),("science/","Ғылым"),("projects/","Жобалар"),("awards/","Марапаттар")]
-VER = "7"
+VER = "8"
 
 def page(path, title, desc, body, active=None, search=""):
     depth = path.count("/")
@@ -197,14 +197,15 @@ def about():
    <p>2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын. Болашақ информатика мұғалімдерін даярлаймын және «8D01507 – Информатика» бағдарламасы бойынша докторантурада педагогтерді IT-микробіліктіліктерге оқытатын адаптивті EdTech-платформаларды зерттеймін.</p>
    <p>Робототехника бойынша Abilympics пен DeafSkills чемпионаттарында бас сарапшы болдым. Ерекше білім беру қажеттілігі бар білім алушылармен жұмыс — мен үшін маңызды бағыт: технология әр баланың мүмкіндігін ашуға қызмет етуі керек деп санаймын.</p>
   </div>
-  <aside class="facts rv"><dl>
+  <aside class="aside-col rv"><figure class="me-photo"><img src="{{{{P}}}}assets/erzat-about.webp" alt="Ерзат Нұсыратұлы" width="717" height="777" loading="lazy"><figcaption><b>Ерзат Нұсыратұлы</b><span>Информатика педагогі · Алматы</span></figcaption></figure>
+  <div class="facts"><dl>
    <dt>Лауазымы</dt><dd>Аға оқытушы, Абай атындағы ҚазҰПУ</dd>
    <dt>Ғылыми дәрежесі</dt><dd>Педагогика ғылымдарының магистрі</dd>
    <dt>Қазіргі зерттеуім</dt><dd>Докторантура, «8D01507 – Информатика»</dd>
    <dt>Зерттеу тақырыбы</dt><dd>Педагогтерге арналған адаптивті IT-микробіліктілік платформалары</dd>
    <dt>Тілдер</dt><dd>Қазақ тілі — ана тілі · орыс, қытай тілдері — орта деңгей · ағылшын тілі — бастапқы деңгей</dd>
    <dt>Қала</dt><dd>Алматы, Қазақстан</dd>
-  </dl></aside>
+  </dl></div></aside>
  </div>
  <div class="vals">
   <div class="val rv"><h3>Оқыту — практика арқылы</h3><p>Бағдарламалау мен робототехниканы нақты жобалар мен жарыстар арқылы үйретемін: білім алушы өз қолымен жасағанын жақсы түсінеді.</p></div>
@@ -249,7 +250,9 @@ def projects():
     def row(p):
         meta = "".join(f"<span>{m}</span>" for m in p["meta"])
         url = f'<a class="more" href="{p["url"]}">{p["ul"]}</a>' if p.get("url") else ""
-        return f'<article class="proj-row rv" id="{p["id"]}"><div class="ic">{p["ic"]}</div><div><h3>{p["t"]}</h3><div class="meta">{meta}</div><p>{p["d"]}</p>{url}</div></article>'
+        feat = ("<ul class=\"feat\">" + "".join(f"<li>{x}</li>" for x in p["f"]) + "</ul>") if p.get("f") else ""
+        note = f'<p class="pnote">{p["n"]}</p>' if p.get("n") else ""
+        return f'<article class="proj-row rv" id="{p["id"]}"><div class="ic">{p["ic"]}</div><div><h3>{p["t"]}</h3><div class="meta">{meta}</div><p>{p["d"]}</p>{feat}{note}{url}</div></article>'
     chips = "".join(f'<a href="#{p["id"]}">{p["t"]}</a>' for p in PROJECTS)
     body = phero("IT жобалар","Сабақта және зерттеуде пайдалануға арналған бағдарламалар, оқу платформалары мен сайттар. Олардың бесеуіне Қазақстан Республикасының авторлық құқық объектісіне куәлік берілген.",[("","Жобалар")],
                  f'<div class="jump">{chips}</div>') + f'''
