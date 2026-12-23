@@ -4,96 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ерзат Нұсыратұлы — Erzat Academy</title>
-<meta name="claude:search" content="Информатика педагогінің көп бетті жеке сайты: код редакторы түріндегі хедер мен портрет, Erzat Academy курстары, мен туралы, ғылым, жобалар, марапаттар, байланыс. Көк-ақ IT және педагогика стиліндегі портфолио.">
-<meta name="description" content="Ерзат Нұсыратұлы — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.">
+<meta name="claude:search" content="Информатика педагогі әрі әзірлеушінің жеке сайты: developer-dashboard стиліндегі басты бет, профиль, код редакторы, көрсеткіштер, курстар, жобалар, марапаттар, байланыс; қараңғы/ашық тақырып және Ctrl+K іздеу.">
+<meta name="description" content="Ерзат Нұсыратұлы — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты, оқу платформалары мен бағдарламалардың әзірлеушісі. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.">
 <meta property="og:title" content="Ерзат Нұсыратұлы — Erzat Academy">
-<meta property="og:description" content="Ерзат Нұсыратұлы — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.">
+<meta property="og:description" content="Ерзат Нұсыратұлы — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты, оқу платформалары мен бағдарламалардың әзірлеушісі. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.">
 <meta property="og:image" content="https://erzat-academy.asia/assets/og.jpg">
 <meta property="og:url" content="https://erzat-academy.asia/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://erzat-academy.asia/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3fbf'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3E%7BE%7D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
 <nav aria-label="Негізгі мәзір"><div class="wrap">
- <a class="logo" href="./"><i>{E}</i><b>Erzat Academy</b></a>
+ <a class="logo" href="./" aria-label="Erzat Academy — басты бет"><i>{E}</i><b>erzat<em>.academy</em></b></a>
+ <div class="tools"><button class="tbtn" id="cmdbtn" type="button" aria-label="Сайттан іздеу (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Іздеу</span> <kbd class="lbl">Ctrl K</kbd></button>
+ <button class="tbtn" id="theme" type="button" aria-label="Ашық тақырып"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button></div>
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Мәзірді ашу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <div class="links" id="menu"><a href="academy/">Erzat Academy</a><a href="about/">Мен туралы</a><a href="science/">Ғылым</a><a href="projects/">Жобалар</a><a href="awards/">Марапаттар</a><a class="cta" href="contact/">Байланыс</a></div>
 </div></nav>
-<header class="band hero" id="top">
- <div class="wrap">
-  <div class="htext">
-   <span class="tag">Абай атындағы ҚазҰПУ · Алматы</span>
-   <h1><span>Ерзат</span><span>Нұсыратұлы</span></h1>
-   <p class="role">Информатика педагогі және зерттеуші. Болашақ IT-мұғалімдерді даярлаймын, жасанды интеллект пен EdTech құралдарын сабаққа енгіземін, педагогтерге арналған адаптивті цифрлық платформаларды зерттеймін.</p>
-   <div class="btns"><a class="btn p" href="academy/">Курстарды көру</a><a class="btn g" href="about/">Мен туралы</a></div>
+<header class="hero2" id="top"><div class="wrap bento">
+ <section class="tile t-prof rv" aria-label="Профиль">
+  <div class="pic"><span class="badge"><i class="dot"></i>Ынтымақтастыққа ашықпын</span><img src="assets/erzat-portrait-2.webp" alt="Ерзат Нұсыратұлының портреті" width="900" height="869"></div>
+  <div class="pinfo">
+   <span class="kick">информатика педагогі · әзірлеуші</span>
+   <h1>Ерзат Нұсыратұлы</h1>
+   <p class="role">Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Оқу платформалары мен бағдарламаларды өзім әзірлеймін, ЖИ мен робототехниканы сабаққа енгіземін.</p>
+   <div class="ptags"><span>Python</span><span>AI / LLM</span><span>Web</span><span>LEGO EV3</span><span>EdTech</span><span>SQL</span></div>
+   <div class="btns"><a class="btn p" href="academy/">Курстар</a><a class="btn g" href="projects/">Жобалар</a><a class="btn g" href="contact/">Байланыс</a></div>
   </div>
-  <div class="stage">
-   <div class="ide" aria-hidden="true"><div class="bar"><i></i><i></i><i></i>teacher.py</div><pre id="code"></pre></div>
-   <img src="assets/erzat-portrait-2.webp" alt="Ерзат Нұсыратұлының портреті" width="900" height="869">
-   <div class="chip a"><b>2012</b>жылдан бері<br>білім беруде</div>
-   <div class="chip b"><b>8D01507</b>докторант</div>
-  </div>
- </div>
-</header>
-<section class="stats" aria-label="Қысқаша көрсеткіштер"><div class="wrap">
- <div class="stat"><b>14+</b><span>жыл педагогикалық тәжірибе</span></div>
- <div class="stat"><b>5</b><span>жыл колледж басшылығында</span></div>
- <div class="stat"><b>8</b><span>ғылыми-әдістемелік жарияланым</span></div>
- <div class="stat"><b>34</b><span>марапат пен алғыс хат</span></div>
- <div class="stat"><b>5</b><span>бағдарламаға авторлық куәлік</span></div>
-</div></section>
-
-<section class="band academy"><div class="wrap">
- <div class="head rv"><div><span class="kick">Erzat Academy</span><h2>Курстар мен бағыттар</h2></div>
- <p>Педагогтерге, студенттер мен оқушыларға арналған авторлық курстарым. Әр курстың өз беті бар: бағдарламасы, кімге арналғаны және оқыту тәсілі.</p></div>
- <div class="grid"><a class="card link ccard rv" href="academy/ai/"><figure><img src="assets/course-ai.webp" alt="Ноутбукта нейрон желісі және ЖИ көмекшісінің белгішелері" width="1200" height="800" loading="lazy"></figure>
- <div class="in"><span class="ctag" style="align-self:start;margin:0">ЖИ</span><h3>Жасанды интеллектті үйрету курстары</h3><p>ЖИ құралдарын күнделікті жұмыста және сабақта сауатты әрі қауіпсіз қолдануды үйренесіз.</p><span class="more">Толығырақ</span></div></a><a class="card link ccard rv" href="academy/robotics/"><figure><img src="assets/course-robot.webp" alt="Конструктордан құрастырылған доңғалақты робот және блоктық бағдарламалау" width="1200" height="800" loading="lazy"></figure>
- <div class="in"><span class="ctag" style="align-self:start;margin:0">Robotics</span><h3>Робототехника курсы</h3><p>Конструктордан нақты робот құрастырып, оны өз бағдарламаңызбен басқаруды үйренесіз.</p><span class="more">Толығырақ</span></div></a><a class="card link ccard rv" href="academy/it/"><figure><img src="assets/course-upskill.webp" alt="Педагогтер ноутбукпен оқу залында IT курсынан өтіп отыр" width="1200" height="800" loading="lazy"></figure>
- <div class="in"><span class="ctag" style="align-self:start;margin:0">IT</span><h3>IT біліктілікті арттыру курстары</h3><p>Педагогтерге арналған қысқа IT-микробіліктілік модульдері, әрқайсысы бір нақты цифрлық дағдыға арналған.</p><span class="more">Толығырақ</span></div></a></div>
-</div></section>
-
-<section class="band"><div class="wrap about">
- <div class="rv">
-  <span class="kick">Мен туралы</span>
-  <h2 style="margin-bottom:22px">Технология мен педагогиканы тоғыстырамын</h2>
-  <div class="lead"><p>Сәлеметсіз бе! Мен — Ерзат Нұсыратұлы, информатика педагогімін. Кәсіби жолымды 2012 жылы мектепте информатика мұғалімі болып бастадым, колледжде директордың орынбасарына дейін өстім, ал 2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын.</p>
-  <p>«8D01507 – Информатика» бағдарламасы бойынша докторантурада педагогтерге арналған адаптивті EdTech-платформаларды зерттеймін.</p></div>
-  <a class="more" href="about/">Толық өмірбаян</a>
- </div>
- <aside class="facts rv"><dl>
-  <dt>Лауазымы</dt><dd>Аға оқытушы, Абай атындағы ҚазҰПУ</dd>
-  <dt>Ғылыми дәрежесі</dt><dd>Педагогика ғылымдарының магистрі</dd>
-  <dt>Қазіргі зерттеуім</dt><dd>Докторантура, «8D01507 – Информатика»</dd>
-  <dt>Қала</dt><dd>Алматы, Қазақстан</dd>
- </dl></aside>
-</div></section>
-
+ </section>
+ <section class="tile t-ide ide rv" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="tab">teacher.py</span><span class="br">⎇ main</span></div><pre id="code"></pre></section>
+ <section class="tile t-stats rv" aria-label="Қысқаша көрсеткіштер">
+  <div class="stat"><b>14<em>+</em></b><span>жыл педагогикалық тәжірибе</span></div>
+  <div class="stat"><b>11</b><span>IT жоба мен платформа</span></div>
+  <div class="stat"><b>5</b><span>авторлық куәлік</span></div>
+  <div class="stat"><b>8<em>+3</em></b><span>жарияланым және оқу құралы</span></div>
+  <div class="stat"><b>34</b><span>марапат пен алғыс хат</span></div>
+ </section>
+ <section class="tile t-courses rv"><h2>Erzat Academy <a class="more" href="academy/">барлығы</a></h2><div class="clist"><a class="citem" href="academy/ai/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3v.2A3 3 0 0 0 4 10a3 3 0 0 0 1 2.2A3 3 0 0 0 6 17a3 3 0 0 0 3 3V4zM15 4a3 3 0 0 1 3 3v.2A3 3 0 0 1 20 10a3 3 0 0 1-1 2.2A3 3 0 0 1 18 17a3 3 0 0 1-3 3V4z"/></svg></span><span><b>Жасанды интеллектті үйрету курстары</b><small>ЖИ құралдарын күнделікті жұмыста және сабақта сауатты әрі қауіпсіз қолдануды үйренесіз.</small></span></a><a class="citem" href="academy/robotics/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></span><span><b>Робототехника курсы</b><small>Конструктордан нақты робот құрастырып, оны өз бағдарламаңызбен басқаруды үйренесіз.</small></span></a><a class="citem" href="academy/it/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><span><b>IT біліктілікті арттыру курстары</b><small>Педагогтерге арналған қысқа IT-микробіліктілік модульдері, әрқайсысы бір нақты цифрлық дағдыға арналған.</small></span></a></div></section>
+ <section class="tile t-proj rv"><h2>Жобалар <span class="mono">11 repo</span></h2><div class="plist"><a class="pitem" href="projects/#100-oiyn"><i class="st c"></i><span><b>100 Ойын</b></span><span class="ty">куәлік</span></a><a class="pitem" href="projects/#oiu-ornek"><i class="st c"></i><span><b>Қазақ ою-өрнегі</b></span><span class="ty">куәлік</span></a><a class="pitem" href="projects/#ata-mura"><i class="st c"></i><span><b>Ата мұра ойындары</b></span><span class="ty">куәлік</span></a><a class="pitem" href="projects/#codeeval-ai"><i class="st c"></i><span><b>CodeEval AI</b></span><span class="ty">куәлік</span></a><a class="pitem" href="projects/#education-robots"><i class="st c"></i><span><b>Education Robots</b></span><span class="ty">куәлік</span></a><a class="pitem" href="projects/#ev3-ustaz"><i class="st w"></i><span><b>EV3 Ұстаз</b></span><span class="ty">desktop</span></a><a class="pitem" href="https://qadam.erzat-academy.asia"><i class="st "></i><span><b>IT Қадам</b></span><span class="ty">live</span></a><a class="pitem" href="https://abai.erzat-academy.asia"><i class="st "></i><span><b>Абай әлемі</b></span><span class="ty">live</span></a><a class="pitem" href="https://soz.erzat-academy.asia"><i class="st "></i><span><b>Сөз мұрасы</b></span><span class="ty">live</span></a><a class="pitem" href="https://ertegi.erzat-academy.asia"><i class="st "></i><span><b>Ертегі әлемі</b></span><span class="ty">live</span></a><a class="pitem" href="https://aktif.edu.kz"><i class="st "></i><span><b>Колледж сайты aktif.edu.kz</b></span><span class="ty">live</span></a></div>
+  <div class="legend"><span><i style="background:var(--gr)"></i>live — сайт жұмыс істеп тұр</span><span><i style="background:var(--yl)"></i>авторлық куәлік</span><span><i style="background:var(--vi)"></i>Windows бағдарламасы</span></div></section>
+ <section class="tile t-aw rv"><h2>Марапаттар <a class="more" href="awards/">34</a></h2><div class="bars"><div><span>Алғыс хаттар</span><i style="--w:100%"></i><b>20</b></div><div><span>Құрмет грамоталары</span><i style="--w:35%"></i><b>7</b></div><div><span>Дипломдар</span><i style="--w:20%"></i><b>4</b></div><div><span>Сарапшылық</span><i style="--w:15%"></i><b>3</b></div></div><div class="alist"><div class="aitem"><span class="yr2">2021</span><span>ҚР Білім және ғылым министрінің Алғысы</span></div><div class="aitem"><span class="yr2">2022</span><span>«Қазақстан ұстазы» І дәрежелі диплом</span></div><div class="aitem"><span class="yr2">2022</span><span>Abilympics, DeafSkills бас сарапшысы</span></div></div></section>
+ <section class="tile t-pub pub1 rv"><h2>Соңғы жарияланым <a class="more" href="science/">8</a></h2><div class="m">2026 · Ғылыми мақала</div><h3>Педагогтерді IT-микробіліктіліктерге оқытуға арналған адаптивті EdTech-платформалар: халықаралық және қазақстандық тәжірибеге шолу</h3><p>Абай атындағы ҚазҰПУ хабаршысы, №1 (93), 2026.</p><a class="more" href="https://doi.org/10.51889/2959-5894.2026.93.1.026">DOI</a></section>
+ <section class="tile t-sci rv"><h2>Оқу құралдары <a class="more" href="science/#books">ISBN</a></h2><div class="alist"><div class="aitem"><span class="yr2">CPU</span><span>Дербес компьютердің архитектурасы мен құраушылары · 209 бет</span></div><div class="aitem"><span class="yr2">uKit</span><span>UBTECH uKit Explore Tutorial (1-бөлім) · 41 бет</span></div><div class="aitem"><span class="yr2">EV3</span><span>LEGO MINDSTORMS EV3: роботтың оқыту әрекетін бағдарламалау · 118 бет</span></div></div></section>
+ <section class="tile t-contact rv"><h2>Байланыс <span class="mono">WhatsApp · Instagram</span></h2><div class="qlinks">
+  <a href="https://wa.me/77070213767"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/></svg><span>WhatsApp<small>+7 707 021 37 67</small></span></a>
+  <a href="tel:+77070213767"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Телефон<small>қоңырау шалу</small></span></a>
+  <a href="https://www.instagram.com/erzat_nusyratuly/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram<small>@erzat_nusyratuly</small></span></a>
+  <a href="contact/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Хат жазу<small>форма</small></span></a></div></section>
+</div></header>
 <section class="band soft"><div class="wrap">
- <div class="hl">
-  <a class="card link rv" href="science/"><b class="big">8</b><h3>Жарияланым және 3 оқу құралы</h3><p>Соңғысы: адаптивті EdTech-платформалар туралы мақала, ҚазҰПУ хабаршысы, 2026. Робототехника мен информатика бойынша ISBN берілген оқу-әдістемелік құралдар.</p><span class="more">Ғылым</span></a>
-  <a class="card link rv" href="projects/"><b class="big">11</b><h3>IT жоба</h3><p>IT Қадам платформасы, CodeEval AI, Education Robots, «Абай әлемі», «100 Ойын» және басқалары. Бесеуіне авторлық куәлік берілген.</p><span class="more">Жобалар</span></a>
-  <a class="card link rv" href="awards/"><b class="big">34</b><h3>Марапат пен алғыс хат</h3><p>Министрдің Алғысы, «Қазақстан ұстазы» журналының І дәрежелі дипломдары, Abilympics пен DeafSkills бас сарапшысы. Барлығы құжаттарымен.</p><span class="more">Марапаттар</span></a>
- </div>
-</div></section>
-
-<section class="band"><div class="wrap">
- <div class="head rv"><h2>Instagram</h2><p>Сабақтан, конференциялардан және жобалардан жаңалықтарымды осы парақшада бөлісемін.</p></div>
+ <div class="head rv"><h2>Instagram</h2><p>Сабақтан, конференциялардан және жобалардан жаңалықтар.</p></div>
  <div class="ig rv">
   <a class="igcard" href="https://www.instagram.com/erzat_nusyratuly/"><span class="igava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><b>@erzat_nusyratuly</b><span>Сабақтан, конференциялардан және жобалардан жаңалықтар</span><em>Жазылу →</em></a>
   <div class="igframe"><iframe src="https://www.instagram.com/erzat_nusyratuly/embed" title="Instagram: @erzat_nusyratuly соңғы жарияланымдары" loading="lazy" scrolling="no"></iframe>
    <p class="igfall">Жарияланымдар жүктелмесе, <a href="https://www.instagram.com/erzat_nusyratuly/">Instagram-да ашыңыз</a>.</p></div>
  </div>
 </div></section>
-<section class="band"><div class="wrap"><div class="ctaband rv"><div><h2>Бірге жұмыс істейік</h2><p>Курсқа жазылу, ғылыми ынтымақтастық, бірлескен жоба немесе семинар бойынша хабарласыңыз.</p></div><a class="btn p" href="contact/">Байланысу</a></div></div></section>
 <footer><div class="fwrap">
  <span>© 2026 Ерзат Нұсыратұлы · Erzat Academy</span>
  <span class="fl"><a href="academy/">Курстар</a><a href="about/">Мен туралы</a><a href="projects/">Жобалар</a><a href="https://www.instagram.com/erzat_nusyratuly/">Instagram</a><a href="contact/">Байланыс</a></span>
 </div></footer>
-<script src="assets/site.js?v=8"></script>
+<div class="cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Сайттан іздеу"><div class="box"><input type="search" placeholder="Бет, курс немесе жоба атауын жазыңыз…" aria-label="Іздеу"><ul></ul><div class="hint"><span>↑↓ таңдау</span><span>Enter ашу</span><span>Esc жабу</span></div></div></div>
+<script type="application/json" id="cmd-data">[{"t": "Басты бет", "g": "бет", "u": "./", "i": "~"}, {"t": "Erzat Academy", "g": "бет", "u": "academy/", "i": "/"}, {"t": "Мен туралы", "g": "бет", "u": "about/", "i": "/"}, {"t": "Ғылым", "g": "бет", "u": "science/", "i": "/"}, {"t": "Жобалар", "g": "бет", "u": "projects/", "i": "/"}, {"t": "Марапаттар", "g": "бет", "u": "awards/", "i": "/"}, {"t": "Байланыс", "g": "бет", "u": "contact/", "i": "/"}, {"t": "Жасанды интеллектті үйрету курстары", "g": "курс", "u": "academy/ai/", "i": "▸"}, {"t": "Робототехника курсы", "g": "курс", "u": "academy/robotics/", "i": "▸"}, {"t": "IT біліктілікті арттыру курстары", "g": "курс", "u": "academy/it/", "i": "▸"}, {"t": "100 Ойын", "g": "жоба", "u": "projects/#100-oiyn", "i": "◆"}, {"t": "Қазақ ою-өрнегі", "g": "жоба", "u": "projects/#oiu-ornek", "i": "◆"}, {"t": "Ата мұра ойындары", "g": "жоба", "u": "projects/#ata-mura", "i": "◆"}, {"t": "CodeEval AI", "g": "жоба", "u": "projects/#codeeval-ai", "i": "◆"}, {"t": "Education Robots", "g": "жоба", "u": "projects/#education-robots", "i": "◆"}, {"t": "EV3 Ұстаз", "g": "жоба", "u": "projects/#ev3-ustaz", "i": "◆"}, {"t": "IT Қадам", "g": "жоба", "u": "https://qadam.erzat-academy.asia", "i": "◆"}, {"t": "Абай әлемі", "g": "жоба", "u": "https://abai.erzat-academy.asia", "i": "◆"}, {"t": "Сөз мұрасы", "g": "жоба", "u": "https://soz.erzat-academy.asia", "i": "◆"}, {"t": "Ертегі әлемі", "g": "жоба", "u": "https://ertegi.erzat-academy.asia", "i": "◆"}, {"t": "Колледж сайты aktif.edu.kz", "g": "жоба", "u": "https://aktif.edu.kz", "i": "◆"}, {"t": "Оқу-әдістемелік құралдар", "g": "ғылым", "u": "science/#books", "i": "§"}, {"t": "Шәкірттердің жетістіктері", "g": "марапат", "u": "awards/", "i": "★"}, {"t": "WhatsApp-қа жазу", "g": "байланыс", "u": "https://wa.me/77070213767", "i": "@"}, {"t": "Instagram @erzat_nusyratuly", "g": "байланыс", "u": "https://www.instagram.com/erzat_nusyratuly/", "i": "@"}]</script>
+<script src="assets/site.js?v=9"></script>
 </body>
 </html>

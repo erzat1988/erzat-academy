@@ -14,13 +14,15 @@
 <link rel="canonical" href="https://erzat-academy.asia/awards/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3fbf'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3E%7BE%7D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=8">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=9">
+<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
 <nav aria-label="Негізгі мәзір"><div class="wrap">
- <a class="logo" href="../"><i>{E}</i><b>Erzat Academy</b></a>
+ <a class="logo" href="../" aria-label="Erzat Academy — басты бет"><i>{E}</i><b>erzat<em>.academy</em></b></a>
+ <div class="tools"><button class="tbtn" id="cmdbtn" type="button" aria-label="Сайттан іздеу (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Іздеу</span> <kbd class="lbl">Ctrl K</kbd></button>
+ <button class="tbtn" id="theme" type="button" aria-label="Ашық тақырып"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button></div>
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Мәзірді ашу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <div class="links" id="menu"><a href="../academy/">Erzat Academy</a><a href="../about/">Мен туралы</a><a href="../science/">Ғылым</a><a href="../projects/">Жобалар</a><a href="../awards/" aria-current=page>Марапаттар</a><a class="cta" href="../contact/">Байланыс</a></div>
 </div></nav>
@@ -51,6 +53,8 @@
  <span>© 2026 Ерзат Нұсыратұлы · Erzat Academy</span>
  <span class="fl"><a href="../academy/">Курстар</a><a href="../about/">Мен туралы</a><a href="../projects/">Жобалар</a><a href="https://www.instagram.com/erzat_nusyratuly/">Instagram</a><a href="../contact/">Байланыс</a></span>
 </div></footer>
-<script src="../assets/site.js?v=8"></script>
+<div class="cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Сайттан іздеу"><div class="box"><input type="search" placeholder="Бет, курс немесе жоба атауын жазыңыз…" aria-label="Іздеу"><ul></ul><div class="hint"><span>↑↓ таңдау</span><span>Enter ашу</span><span>Esc жабу</span></div></div></div>
+<script type="application/json" id="cmd-data">[{"t": "Басты бет", "g": "бет", "u": "../", "i": "~"}, {"t": "Erzat Academy", "g": "бет", "u": "../academy/", "i": "/"}, {"t": "Мен туралы", "g": "бет", "u": "../about/", "i": "/"}, {"t": "Ғылым", "g": "бет", "u": "../science/", "i": "/"}, {"t": "Жобалар", "g": "бет", "u": "../projects/", "i": "/"}, {"t": "Марапаттар", "g": "бет", "u": "../awards/", "i": "/"}, {"t": "Байланыс", "g": "бет", "u": "../contact/", "i": "/"}, {"t": "Жасанды интеллектті үйрету курстары", "g": "курс", "u": "../academy/ai/", "i": "▸"}, {"t": "Робототехника курсы", "g": "курс", "u": "../academy/robotics/", "i": "▸"}, {"t": "IT біліктілікті арттыру курстары", "g": "курс", "u": "../academy/it/", "i": "▸"}, {"t": "100 Ойын", "g": "жоба", "u": "../projects/#100-oiyn", "i": "◆"}, {"t": "Қазақ ою-өрнегі", "g": "жоба", "u": "../projects/#oiu-ornek", "i": "◆"}, {"t": "Ата мұра ойындары", "g": "жоба", "u": "../projects/#ata-mura", "i": "◆"}, {"t": "CodeEval AI", "g": "жоба", "u": "../projects/#codeeval-ai", "i": "◆"}, {"t": "Education Robots", "g": "жоба", "u": "../projects/#education-robots", "i": "◆"}, {"t": "EV3 Ұстаз", "g": "жоба", "u": "../projects/#ev3-ustaz", "i": "◆"}, {"t": "IT Қадам", "g": "жоба", "u": "https://qadam.erzat-academy.asia", "i": "◆"}, {"t": "Абай әлемі", "g": "жоба", "u": "https://abai.erzat-academy.asia", "i": "◆"}, {"t": "Сөз мұрасы", "g": "жоба", "u": "https://soz.erzat-academy.asia", "i": "◆"}, {"t": "Ертегі әлемі", "g": "жоба", "u": "https://ertegi.erzat-academy.asia", "i": "◆"}, {"t": "Колледж сайты aktif.edu.kz", "g": "жоба", "u": "https://aktif.edu.kz", "i": "◆"}, {"t": "Оқу-әдістемелік құралдар", "g": "ғылым", "u": "../science/#books", "i": "§"}, {"t": "Шәкірттердің жетістіктері", "g": "марапат", "u": "../awards/", "i": "★"}, {"t": "WhatsApp-қа жазу", "g": "байланыс", "u": "https://wa.me/77070213767", "i": "@"}, {"t": "Instagram @erzat_nusyratuly", "g": "байланыс", "u": "https://www.instagram.com/erzat_nusyratuly/", "i": "@"}]</script>
+<script src="../assets/site.js?v=9"></script>
 </body>
 </html>

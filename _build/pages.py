@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 NAV = [("academy/","Erzat Academy"),("about/","Мен туралы"),("science/","Ғылым"),("projects/","Жобалар"),("awards/","Марапаттар")]
-VER = "8"
+VER = "9"
 
 def page(path, title, desc, body, active=None, search=""):
     depth = path.count("/")
@@ -30,13 +30,15 @@ def page(path, title, desc, body, active=None, search=""):
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3fbf'/%3E%3Ctext x='32' y='43' font-family='monospace' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3E%7BE%7D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}assets/site.css?v={VER}">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){{d.classList.add('js');try{{var t=localStorage.getItem('theme');if(t)d.dataset.theme=t}}catch(e){{}}}})(document.documentElement)</script>
 </head>
 <body>
 <nav aria-label="Негізгі мәзір"><div class="wrap">
- <a class="logo" href="{L('')}"><i>{{E}}</i><b>Erzat Academy</b></a>
+ <a class="logo" href="{L('')}" aria-label="Erzat Academy — басты бет"><i>{{E}}</i><b>erzat<em>.academy</em></b></a>
+ <div class="tools"><button class="tbtn" id="cmdbtn" type="button" aria-label="Сайттан іздеу (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Іздеу</span> <kbd class="lbl">Ctrl K</kbd></button>
+ <button class="tbtn" id="theme" type="button" aria-label="Ашық тақырып"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button></div>
  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Мәзірді ашу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <div class="links" id="menu">{links}</div>
 </div></nav>
@@ -45,6 +47,8 @@ def page(path, title, desc, body, active=None, search=""):
  <span>© {date.today().year} Ерзат Нұсыратұлы · Erzat Academy</span>
  <span class="fl"><a href="{L('academy/')}">Курстар</a><a href="{L('about/')}">Мен туралы</a><a href="{L('projects/')}">Жобалар</a><a href="{IG}">Instagram</a><a href="{L('contact/')}">Байланыс</a></span>
 </div></footer>
+<div class="cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Сайттан іздеу"><div class="box"><input type="search" placeholder="Бет, курс немесе жоба атауын жазыңыз…" aria-label="Іздеу"><ul></ul><div class="hint"><span>↑↓ таңдау</span><span>Enter ашу</span><span>Esc жабу</span></div></div></div>
+<script type="application/json" id="cmd-data">{cmd_json(L)}</script>
 <script src="{pre}assets/site.js?v={VER}"></script>
 </body>
 </html>
@@ -82,70 +86,68 @@ def course_card(c):
 def signup(c):
     return wa("Сәлеметсіз бе! Erzat Academy-дің «"+c["title"]+"» курсы туралы білгім келеді.")
 
+def cmd_json(L):
+    import json
+    it = [dict(t="Басты бет",g="бет",u=L(""),i="~")] + [dict(t=n,g="бет",u=L(p),i="/") for p,n in NAV] + [dict(t="Байланыс",g="бет",u=L("contact/"),i="/")]
+    it += [dict(t=c["title"],g="курс",u=L(f"academy/{c['slug']}/"),i="▸") for c in COURSES]
+    it += [dict(t=x["t"],g="жоба",u=x.get("url") or L("projects/")+"#"+x["id"],i="◆") for x in PROJECTS]
+    it += [dict(t="Оқу-әдістемелік құралдар",g="ғылым",u=L("science/")+"#books",i="§"),dict(t="Шәкірттердің жетістіктері",g="марапат",u=L("awards/"),i="★"),dict(t="WhatsApp-қа жазу",g="байланыс",u=f"https://wa.me/{WA}",i="@"),dict(t="Instagram "+IGNAME,g="байланыс",u=IG,i="@")]
+    return json.dumps(it,ensure_ascii=False).replace("</","<\\/")
+
 # ---------- pages ----------
 def home():
-    body = f'''<header class="band hero" id="top">
- <div class="wrap">
-  <div class="htext">
-   <span class="tag">Абай атындағы ҚазҰПУ · Алматы</span>
-   <h1><span>Ерзат</span><span>Нұсыратұлы</span></h1>
-   <p class="role">Информатика педагогі және зерттеуші. Болашақ IT-мұғалімдерді даярлаймын, жасанды интеллект пен EdTech құралдарын сабаққа енгіземін, педагогтерге арналған адаптивті цифрлық платформаларды зерттеймін.</p>
-   <div class="btns"><a class="btn p" href="{{{{P}}}}academy/">Курстарды көру</a><a class="btn g" href="{{{{P}}}}about/">Мен туралы</a></div>
+    cicons = ["brain","bot","code"]
+    courses = "".join(f'<a class="citem" href="{{{{P}}}}academy/{c["slug"]}/"><span class="ic">{ic(cicons[i%3])}</span><span><b>{c["title"]}</b><small>{c["short"]}</small></span></a>' for i,c in enumerate(COURSES))
+    def kind(x):
+        m=" ".join(x["meta"])
+        if "Куәлік" in m: return ("c","куәлік")
+        if x.get("url"): return ("","live")
+        return ("w","desktop")
+    proj = "".join(f'<a class="pitem" href="{x.get("url") or "{{P}}projects/#"+x["id"]}"><i class="st {kind(x)[0]}"></i><span><b>{x["t"]}</b></span><span class="ty">{kind(x)[1]}</span></a>' for x in PROJECTS)
+    cats = [(n,sum(1 for a in AWARDS if a[2]==c)) for c,n in AWARD_CATS if c!="all"]
+    mx = max(v for _,v in cats)
+    bars = "".join(f'<div><span>{n}</span><i style="--w:{v*100//mx}%"></i><b>{v}</b></div>' for n,v in cats)
+    tops = [("2021","ҚР Білім және ғылым министрінің Алғысы"),("2022","«Қазақстан ұстазы» І дәрежелі диплом"),("2022","Abilympics, DeafSkills бас сарапшысы")]
+    alist = "".join(f'<div class="aitem"><span class="yr2">{y}</span><span>{t}</span></div>' for y,t in tops)
+    p0 = PUBS[0]
+    body = f"""<header class="hero2" id="top"><div class="wrap bento">
+ <section class="tile t-prof rv" aria-label="Профиль">
+  <div class="pic"><span class="badge"><i class="dot"></i>Ынтымақтастыққа ашықпын</span><img src="{{{{P}}}}{PORTRAIT}" alt="Ерзат Нұсыратұлының портреті" width="900" height="869"></div>
+  <div class="pinfo">
+   <span class="kick">информатика педагогі · әзірлеуші</span>
+   <h1>Ерзат Нұсыратұлы</h1>
+   <p class="role">Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Оқу платформалары мен бағдарламаларды өзім әзірлеймін, ЖИ мен робототехниканы сабаққа енгіземін.</p>
+   <div class="ptags"><span>Python</span><span>AI / LLM</span><span>Web</span><span>LEGO EV3</span><span>EdTech</span><span>SQL</span></div>
+   <div class="btns"><a class="btn p" href="{{{{P}}}}academy/">Курстар</a><a class="btn g" href="{{{{P}}}}projects/">Жобалар</a><a class="btn g" href="{{{{P}}}}contact/">Байланыс</a></div>
   </div>
-  <div class="stage">
-   <div class="ide" aria-hidden="true"><div class="bar"><i></i><i></i><i></i>teacher.py</div><pre id="code"></pre></div>
-   <img src="{{{{P}}}}{PORTRAIT}" alt="Ерзат Нұсыратұлының портреті" width="900" height="869">
-   <div class="chip a"><b>2012</b>жылдан бері<br>білім беруде</div>
-   <div class="chip b"><b>8D01507</b>докторант</div>
-  </div>
- </div>
-</header>
-<section class="stats" aria-label="Қысқаша көрсеткіштер"><div class="wrap">
- <div class="stat"><b>14+</b><span>жыл педагогикалық тәжірибе</span></div>
- <div class="stat"><b>5</b><span>жыл колледж басшылығында</span></div>
- <div class="stat"><b>{len(PUBS)}</b><span>ғылыми-әдістемелік жарияланым</span></div>
- <div class="stat"><b>{len(AWARDS)}</b><span>марапат пен алғыс хат</span></div>
- <div class="stat"><b>5</b><span>бағдарламаға авторлық куәлік</span></div>
-</div></section>
-
-<section class="band academy"><div class="wrap">
- <div class="head rv"><div><span class="kick">Erzat Academy</span><h2>Курстар мен бағыттар</h2></div>
- <p>Педагогтерге, студенттер мен оқушыларға арналған авторлық курстарым. Әр курстың өз беті бар: бағдарламасы, кімге арналғаны және оқыту тәсілі.</p></div>
- <div class="grid">{"".join(course_card(c) for c in COURSES)}</div>
-</div></section>
-
-<section class="band"><div class="wrap about">
- <div class="rv">
-  <span class="kick">Мен туралы</span>
-  <h2 style="margin-bottom:22px">Технология мен педагогиканы тоғыстырамын</h2>
-  <div class="lead"><p>Сәлеметсіз бе! Мен — Ерзат Нұсыратұлы, информатика педагогімін. Кәсіби жолымды 2012 жылы мектепте информатика мұғалімі болып бастадым, колледжде директордың орынбасарына дейін өстім, ал 2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын.</p>
-  <p>«8D01507 – Информатика» бағдарламасы бойынша докторантурада педагогтерге арналған адаптивті EdTech-платформаларды зерттеймін.</p></div>
-  <a class="more" href="{{{{P}}}}about/">Толық өмірбаян</a>
- </div>
- <aside class="facts rv"><dl>
-  <dt>Лауазымы</dt><dd>Аға оқытушы, Абай атындағы ҚазҰПУ</dd>
-  <dt>Ғылыми дәрежесі</dt><dd>Педагогика ғылымдарының магистрі</dd>
-  <dt>Қазіргі зерттеуім</dt><dd>Докторантура, «8D01507 – Информатика»</dd>
-  <dt>Қала</dt><dd>Алматы, Қазақстан</dd>
- </dl></aside>
-</div></section>
-
+ </section>
+ <section class="tile t-ide ide rv" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span class="tab">teacher.py</span><span class="br">⎇ main</span></div><pre id="code"></pre></section>
+ <section class="tile t-stats rv" aria-label="Қысқаша көрсеткіштер">
+  <div class="stat"><b>14<em>+</em></b><span>жыл педагогикалық тәжірибе</span></div>
+  <div class="stat"><b>{len(PROJECTS)}</b><span>IT жоба мен платформа</span></div>
+  <div class="stat"><b>5</b><span>авторлық куәлік</span></div>
+  <div class="stat"><b>{len(PUBS)}<em>+{len(BOOKS)}</em></b><span>жарияланым және оқу құралы</span></div>
+  <div class="stat"><b>{len(AWARDS)}</b><span>марапат пен алғыс хат</span></div>
+ </section>
+ <section class="tile t-courses rv"><h2>Erzat Academy <a class="more" href="{{{{P}}}}academy/">барлығы</a></h2><div class="clist">{courses}</div></section>
+ <section class="tile t-proj rv"><h2>Жобалар <span class="mono">{len(PROJECTS)} repo</span></h2><div class="plist">{proj}</div>
+  <div class="legend"><span><i style="background:var(--gr)"></i>live — сайт жұмыс істеп тұр</span><span><i style="background:var(--yl)"></i>авторлық куәлік</span><span><i style="background:var(--vi)"></i>Windows бағдарламасы</span></div></section>
+ <section class="tile t-aw rv"><h2>Марапаттар <a class="more" href="{{{{P}}}}awards/">{len(AWARDS)}</a></h2><div class="bars">{bars}</div><div class="alist">{alist}</div></section>
+ <section class="tile t-pub pub1 rv"><h2>Соңғы жарияланым <a class="more" href="{{{{P}}}}science/">{len(PUBS)}</a></h2><div class="m">{p0[0]}</div><h3>{p0[1]}</h3><p>Абай атындағы ҚазҰПУ хабаршысы, №1 (93), 2026.</p><a class="more" href="{p0[3]}">DOI</a></section>
+ <section class="tile t-sci rv"><h2>Оқу құралдары <a class="more" href="{{{{P}}}}science/#books">ISBN</a></h2><div class="alist">{"".join(f'<div class="aitem"><span class="yr2">{b["ic"]}</span><span>{b["t"]} · {b["pages"]} бет</span></div>' for b in BOOKS)}</div></section>
+ <section class="tile t-contact rv"><h2>Байланыс <span class="mono">WhatsApp · Instagram</span></h2><div class="qlinks">
+  <a href="https://wa.me/{WA}">{SOC["wa"]}<span>WhatsApp<small>{PHONE}</small></span></a>
+  <a href="tel:+{WA}">{SOC["tel"]}<span>Телефон<small>қоңырау шалу</small></span></a>
+  <a href="{IG}">{SOC["ig"]}<span>Instagram<small>{IGNAME}</small></span></a>
+  <a href="{{{{P}}}}contact/">{SOC["mail"]}<span>Хат жазу<small>форма</small></span></a></div></section>
+</div></header>
 <section class="band soft"><div class="wrap">
- <div class="hl">
-  <a class="card link rv" href="{{{{P}}}}science/"><b class="big">{len(PUBS)}</b><h3>Жарияланым және {len(BOOKS)} оқу құралы</h3><p>Соңғысы: адаптивті EdTech-платформалар туралы мақала, ҚазҰПУ хабаршысы, 2026. Робототехника мен информатика бойынша ISBN берілген оқу-әдістемелік құралдар.</p><span class="more">Ғылым</span></a>
-  <a class="card link rv" href="{{{{P}}}}projects/"><b class="big">{len(PROJECTS)}</b><h3>IT жоба</h3><p>IT Қадам платформасы, CodeEval AI, Education Robots, «Абай әлемі», «100 Ойын» және басқалары. Бесеуіне авторлық куәлік берілген.</p><span class="more">Жобалар</span></a>
-  <a class="card link rv" href="{{{{P}}}}awards/"><b class="big">{len(AWARDS)}</b><h3>Марапат пен алғыс хат</h3><p>Министрдің Алғысы, «Қазақстан ұстазы» журналының І дәрежелі дипломдары, Abilympics пен DeafSkills бас сарапшысы. Барлығы құжаттарымен.</p><span class="more">Марапаттар</span></a>
- </div>
-</div></section>
-
-<section class="band"><div class="wrap">
- <div class="head rv"><h2>Instagram</h2><p>Сабақтан, конференциялардан және жобалардан жаңалықтарымды осы парақшада бөлісемін.</p></div>
+ <div class="head rv"><h2>Instagram</h2><p>Сабақтан, конференциялардан және жобалардан жаңалықтар.</p></div>
  {igblock()}
-</div></section>
-{ctaband("Бірге жұмыс істейік","Курсқа жазылу, ғылыми ынтымақтастық, бірлескен жоба немесе семинар бойынша хабарласыңыз.","{{P}}contact/","Байланысу")}'''
+</div></section>"""
     return page("index.html","Ерзат Нұсыратұлы — Erzat Academy",
-        "Ерзат Нұсыратұлы — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.",
-        body, search="Информатика педагогінің көп бетті жеке сайты: код редакторы түріндегі хедер мен портрет, Erzat Academy курстары, мен туралы, ғылым, жобалар, марапаттар, байланыс. Көк-ақ IT және педагогика стиліндегі портфолио.")
+        "Ерзат Нұсыратұлы — Абай атындағы ҚазҰПУ аға оқытушысы, «8D01507 – Информатика» докторанты, оқу платформалары мен бағдарламалардың әзірлеушісі. Erzat Academy: жасанды интеллект, робототехника және IT біліктілікті арттыру курстары.",
+        body, search="Информатика педагогі әрі әзірлеушінің жеке сайты: developer-dashboard стиліндегі басты бет, профиль, код редакторы, көрсеткіштер, курстар, жобалар, марапаттар, байланыс; қараңғы/ашық тақырып және Ctrl+K іздеу.")
 
 def academy():
     rows = "".join(f'''<article class="course rv{" rev" if i%2 else ""}">
@@ -196,6 +198,11 @@ def about():
    <p>Кәсіби жолымды 2012 жылы «Абылай-Т» гимназиясында информатика мұғалімі болып бастадым. Кейін Алматы электромеханикалық колледжінде арнайы пәндерден сабақ бердім, Алматы технология және флористика колледжінде оқу-өндірістік шеберден директордың оқу ісі, кейін өндірістік оқыту жөніндегі орынбасарына дейін өстім.</p>
    <p>2023 жылдан бері Абай атындағы Қазақ ұлттық педагогикалық университетінде аға оқытушымын. Болашақ информатика мұғалімдерін даярлаймын және «8D01507 – Информатика» бағдарламасы бойынша докторантурада педагогтерді IT-микробіліктіліктерге оқытатын адаптивті EdTech-платформаларды зерттеймін.</p>
    <p>Робототехника бойынша Abilympics пен DeafSkills чемпионаттарында бас сарапшы болдым. Ерекше білім беру қажеттілігі бар білім алушылармен жұмыс — мен үшін маңызды бағыт: технология әр баланың мүмкіндігін ашуға қызмет етуі керек деп санаймын.</p>
+ <div class="vals">
+    <div class="val rv"><h3>Оқыту — практика арқылы</h3><p>Бағдарламалау мен робототехниканы нақты жобалар мен жарыстар арқылы үйретемін: білім алушы өз қолымен жасағанын жақсы түсінеді.</p></div>
+    <div class="val rv"><h3>Технология — құрал</h3><p>Жасанды интеллект пен цифрлық платформалар мұғалімнің орнын баспайды, оның жұмысын күшейтеді. Осы ұстаныммен EdTech шешімдерін зерттеп, әзірлеймін.</p></div>
+    <div class="val rv"><h3>Әркімге мүмкіндік</h3><p>Инклюзивті білім беру мен көп деңгейлі дифференциация — әр білім алушыға өз қарқынымен даму жолын ашады.</p></div>
+   </div>
   </div>
   <aside class="aside-col rv"><figure class="me-photo"><img src="{{{{P}}}}assets/erzat-about.webp" alt="Ерзат Нұсыратұлы" width="717" height="777" loading="lazy"><figcaption><b>Ерзат Нұсыратұлы</b><span>Информатика педагогі · Алматы</span></figcaption></figure>
   <div class="facts"><dl>
@@ -206,11 +213,6 @@ def about():
    <dt>Тілдер</dt><dd>Қазақ тілі — ана тілі · орыс, қытай тілдері — орта деңгей · ағылшын тілі — бастапқы деңгей</dd>
    <dt>Қала</dt><dd>Алматы, Қазақстан</dd>
   </dl></div></aside>
- </div>
- <div class="vals">
-  <div class="val rv"><h3>Оқыту — практика арқылы</h3><p>Бағдарламалау мен робототехниканы нақты жобалар мен жарыстар арқылы үйретемін: білім алушы өз қолымен жасағанын жақсы түсінеді.</p></div>
-  <div class="val rv"><h3>Технология — құрал</h3><p>Жасанды интеллект пен цифрлық платформалар мұғалімнің орнын баспайды, оның жұмысын күшейтеді. Осы ұстаныммен EdTech шешімдерін зерттеп, әзірлеймін.</p></div>
-  <div class="val rv"><h3>Әркімге мүмкіндік</h3><p>Инклюзивті білім беру мен көп деңгейлі дифференциация — әр білім алушыға өз қарқынымен даму жолын ашады.</p></div>
  </div>
  <div class="chips">{"".join(f"<span>{d}</span>" for d in DIRS)}</div>
 </div></section>
@@ -256,7 +258,7 @@ def projects():
     chips = "".join(f'<a href="#{p["id"]}">{p["t"]}</a>' for p in PROJECTS)
     body = phero("IT жобалар","Сабақта және зерттеуде пайдалануға арналған бағдарламалар, оқу платформалары мен сайттар. Олардың бесеуіне Қазақстан Республикасының авторлық құқық объектісіне куәлік берілген.",[("","Жобалар")],
                  f'<div class="jump">{chips}</div>') + f'''
-<section class="band"><div class="wrap">{"".join(row(p) for p in PROJECTS)}</div></section>
+<section class="band"><div class="wrap"><div class="pgrid">{"".join(row(p) for p in PROJECTS)}</div></div></section>
 {ctaband("Бірлескен жоба жасайық","Білім беруге арналған цифрлық өнім, портал немесе ЖИ-шешім бойынша идеяңыз болса, хабарласыңыз.","{{P}}contact/","Байланысу")}'''
     return page("projects/index.html","IT жобалар","Ерзат Нұсыратұлының IT жобалары: IT Қадам, Абай әлемі, Сөз мұрасы, 100 Ойын, Қазақ ою-өрнегі, Ата мұра ойындары, CodeEval AI, Education Robots, Ертегі әлемі.", body, active="projects/")
 
@@ -328,7 +330,7 @@ def notfound():
     open(f, "w", encoding="utf8").write(s)
 
 def assets():
-    css = open(os.path.join(B,"base.css"),encoding="utf8").read() + open(os.path.join(B,"extra.css"),encoding="utf8").read()
+    css = open(os.path.join(B,"style.css"),encoding="utf8").read()
     open(os.path.join(ROOT,"assets","site.css"),"w",encoding="utf8").write(css)
     js = open(os.path.join(B,"site.js"),encoding="utf8").read().replace("__WA__", WA)
     open(os.path.join(ROOT,"assets","site.js"),"w",encoding="utf8").write(js)
